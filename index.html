@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#090912" />
+  <title>Legends Power Z — Guía Oficial v2</title>
+  <style>
+    :root {
+      --bg: #090912;
+      --bg-elev: #121222;
+      --bg-card: rgba(22, 22, 42, 0.82);
+      --border: rgba(157, 0, 255, 0.25);
+      --border-soft: rgba(255, 255, 255, 0.08);
+      --text: #f3f4ff;
+      --muted: #a6aac8;
+      --violet: #9d4edd;
+      --violet-bright: #c77dff;
+      --cyan: #22d3ee;
+      --gold: #fbbf24;
+      --crimson: #f43f5e;
+      --emerald: #34d399;
+      --orange: #fb923c;
+      --radius: 16px;
+      --nav-h: 68px;
+      --shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 15% -5%, rgba(157, 0, 255, 0.22), transparent 42%),
+        radial-gradient(circle at 90% 10%, rgba(34, 211, 238, 0.14), transparent 36%),
+        radial-gradient(circle at 50% 100%, rgba(244, 63, 94, 0.12), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 28px);
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Top bar for desktop */
+    .topbar {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(9, 9, 18, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      font-size: 1rem;
+    }
+    .brand-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--violet), var(--crimson));
+      color: #fff;
+    }
+    .top-links {
+      display: flex;
+      gap: 6px;
+    }
+    .top-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 10px;
+      transition: background 0.18s, color 0.18s;
+    }
+    .top-links a:hover, .top-links a.active {
+      background: rgba(157, 78, 221, 0.18);
+      color: var(--text);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 28px 0 22px;
+      text-align: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.12);
+      color: var(--emerald);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 7vw, 3.2rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      background: linear-gradient(135deg, #ffffff 10%, var(--violet-bright) 55%, var(--cyan) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 12px;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 600px;
+      margin: 0 auto 20px;
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 0 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.2s, background 0.2s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--violet), #7b2cbf);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(157, 78, 221, 0.35);
+    }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border: 1px solid var(--border-soft);
+    }
+
+    /* Quick start grid */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      text-align: left;
+    }
+    .step-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .step-num {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      background: linear-gradient(135deg, rgba(157, 78, 221, 0.35), rgba(34, 211, 238, 0.25));
+      border: 1px solid rgba(199, 125, 255, 0.4);
+      color: #fff;
+    }
+    .step-card h3 { font-size: 0.96rem; margin-bottom: 3px; }
+    .step-card p { font-size: 0.86rem; color: var(--muted); }
+
+    /* Sections */
+    section {
+      padding: 28px 0 8px;
+      scroll-margin-top: 20px;
+    }
+    .sec-head {
+      margin-bottom: 14px;
+    }
+    .sec-kicker {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 800;
+      color: var(--cyan);
+      margin-bottom: 4px;
+    }
+    .sec-head h2 {
+      font-size: 1.45rem;
+      font-weight: 850;
+      letter-spacing: -0.015em;
+    }
+    .sec-head p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-top: 4px;
+    }
+
+    /* Cards & code chips */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .card + .card { margin-top: 12px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+
+    code, .cmd {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84em;
+      background: rgba(157, 78, 221, 0.18);
+      color: #e9d5ff;
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid rgba(199, 125, 255, 0.25);
+      word-break: break-word;
+    }
+
+    .callout {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(244, 63, 94, 0.1);
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      font-size: 0.88rem;
+      color: #ffe4e6;
+    }
+    .callout.info {
+      background: rgba(34, 211, 238, 0.08);
+      border-color: rgba(34, 211, 238, 0.35);
+      color: #cffafe;
+    }
+    .callout.ok {
+      background: rgba(52, 211, 153, 0.1);
+      border-color: rgba(52, 211, 153, 0.35);
+      color: #d1fae5;
+    }
+
+    /* Poses grid */
+    .pose-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .pose-item {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .pose-icon {
+      font-size: 1.45rem;
+      width: 38px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .pose-item strong { display: block; font-size: 0.92rem; }
+    .pose-item span { font-size: 0.82rem; color: var(--muted); }
+
+    /* Stat pills */
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .stat-box {
+      background: linear-gradient(160deg, rgba(157, 78, 221, 0.14), rgba(18, 18, 34, 0.9));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stat-val {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.15;
+    }
+    .stat-lbl {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex-shrink: 0;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-soft);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.18s;
+      white-space: nowrap;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(157, 78, 221, 0.45), rgba(34, 211, 238, 0.25));
+      border-color: var(--violet-bright);
+      color: #fff;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Interactive Calculator */
+    .calc-box {
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: var(--radius);
+      background: linear-gradient(160deg, rgba(34, 211, 238, 0.08), rgba(157, 78, 221, 0.12));
+      border: 1px solid rgba(34, 211, 238, 0.3);
+    }
+    .calc-box h3 { font-size: 1rem; margin-bottom: 6px; }
+    .calc-row {
+      margin-top: 12px;
+    }
+    .calc-row label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--cyan);
+      height: 28px;
+      cursor: pointer;
+    }
+    select.calc-select {
+      width: 100%;
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 10px;
+      background: #141428;
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .calc-out {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(9, 9, 18, 0.72);
+      border: 1px solid var(--border-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .calc-pts {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--gold);
+    }
+    .calc-hint {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Accordion */
+    details.acc {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+    details.acc[open] {
+      border-color: var(--border);
+    }
+    details.acc summary {
+      list-style: none;
+      min-height: 54px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-weight: 750;
+      font-size: 0.96rem;
+      cursor: pointer;
+    }
+    details.acc summary::-webkit-details-marker { display: none; }
+    details.acc summary::after {
+      content: "＋";
+      color: var(--cyan);
+      font-size: 1.2rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    details.acc[open] summary::after { content: "－"; }
+    .acc-body {
+      padding: 0 16px 16px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border-soft);
+      padding-top: 12px;
+    }
+    .acc-body strong { color: var(--text); }
+    .acc-body ul { padding-left: 18px; margin-top: 6px; }
+    .acc-body li + li { margin-top: 5px; }
+
+    /* Tables (mobile friendly scroll wrapper) */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 440px;
+      font-size: 0.84rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    th {
+      background: rgba(157, 78, 221, 0.16);
+      color: #fff;
+      font-weight: 700;
+    }
+    tr:last-child td { border-bottom: none; }
+    td { color: var(--muted); }
+    td:first-child { color: var(--text); font-weight: 700; }
+
+    /* Dodge ranges */
+    .range-chips {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .range-chip {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .range-chip b { display: block; color: var(--cyan); font-size: 0.92rem; }
+    .range-chip span { font-size: 0.78rem; color: var(--muted); }
+
+    /* Elements explorer */
+    .el-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .el-btn {
+      min-height: 58px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-soft);
+      color: var(--text);
+      padding: 8px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-weight: 700;
+      transition: all 0.16s;
+    }
+    .el-btn .em { font-size: 1.35rem; line-height: 1; }
+    .el-btn.active {
+      background: linear-gradient(145deg, rgba(157, 78, 221, 0.38), rgba(34, 211, 238, 0.2));
+      border-color: var(--violet-bright);
+      box-shadow: 0 0 0 1px var(--violet-bright) inset;
+    }
+    .el-detail {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .el-detail-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .el-detail-head .big-em { font-size: 2.1rem; }
+    .el-detail-head h3 { font-size: 1.2rem; }
+    .el-passive {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      font-size: 0.88rem;
+      color: #fef3c7;
+      margin-bottom: 12px;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .badge.up { background: rgba(52, 211, 153, 0.14); border-color: rgba(52, 211, 153, 0.35); color: #a7f3d0; }
+    .badge.down { background: rgba(244, 63, 94, 0.14); border-color: rgba(244, 63, 94, 0.35); color: #fecdd3; }
+    .badge.neu { background: rgba(34, 211, 238, 0.12); border-color: rgba(34, 211, 238, 0.35); color: #a5f3fc; }
+
+    /* Buff cards */
+    .buff-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .buff-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .buff-card h3 { font-size: 0.96rem; }
+    .buff-tag {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(199, 125, 255, 0.16);
+      color: var(--violet-bright);
+      white-space: nowrap;
+    }
+    .buff-req { font-size: 0.8rem; color: var(--cyan); margin-bottom: 4px; font-weight: 600; }
+    .buff-eff { font-size: 0.86rem; color: var(--muted); }
+
+    /* Command cards */
+    .cmd-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+    .cmd-item .cmd-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .cmd-type {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+    .cmd-type.prefix { background: rgba(251, 146, 60, 0.2); color: var(--orange); }
+    .cmd-type.slash { background: rgba(34, 211, 238, 0.18); color: var(--cyan); }
+    .cmd-item p { font-size: 0.86rem; color: var(--muted); }
+
+    /* Sticky Mobile Bottom Nav */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      height: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px));
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      background: rgba(10, 10, 20, 0.94);
+      backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border-soft);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+    }
+    .bottom-nav a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.7rem;
+      font-weight: 700;
+      min-height: 44px;
+      transition: color 0.15s;
+    }
+    .bottom-nav a .ico { font-size: 1.25rem; line-height: 1; }
+    .bottom-nav a.active { color: var(--violet-bright); }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding: 28px 0 10px;
+    }
+
+    /* Breakpoints */
+    @media (min-width: 600px) {
+      .steps-grid { grid-template-columns: repeat(2, 1fr); }
+      .pose-list { grid-template-columns: repeat(2, 1fr); }
+      .stat-row { grid-template-columns: repeat(4, 1fr); }
+      .range-chips { grid-template-columns: repeat(4, 1fr); }
+      .el-grid { grid-template-columns: repeat(5, 1fr); }
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 840px) {
+      body { padding-bottom: 40px; }
+      .topbar { display: block; }
+      .bottom-nav { display: none; }
+      .el-grid { grid-template-columns: repeat(7, 1fr); }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      section { scroll-margin-top: 76px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span>⚡ Legends Power Z</span>
+        <span class="brand-badge">v2</span>
+      </div>
+      <nav class="top-links">
+        <a href="#inicio">Inicio</a>
+        <a href="#registro">Registro</a>
+        <a href="#cartas">Cartas</a>
+        <a href="#combate">Combate</a>
+        <a href="#elementos">Elementos</a>
+        <a href="#buffs">Buffs</a>
+        <a href="#comandos">Comandos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section id="inicio" class="hero">
+      <div class="pill">✨ 100% Gratuito · Creatividad sin farmear</div>
+      <h1>Legends Power Z</h1>
+      <p>
+        Combate PvP táctico por turnos en Discord (<strong>1vs1, 1vs2, 2vs1 y 2vs2</strong>).
+        Crea tus propias técnicas <strong>gratis</strong>, compártelas en los canales y domina los 13 elementos.
+      </p>
+      <div class="hero-cta">
+        <a href="#registro" class="btn btn-primary">🚀 Empezar ahora</a>
+        <a href="#elementos" class="btn btn-ghost">🎴 Ver elementos</a>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <div>
+            <h3>Crea tu personaje</h3>
+            <p>Usa <code>!yo TuNombre</code> con una imagen adjunta. Recibirás 10 técnicas iniciales al azar listas para pelear.</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <div>
+            <h3>Personaliza tus poses</h3>
+            <p>Opcional: sube tus propias imágenes para <code>!victoria</code>, <code>!derrota</code>, <code>!recargar</code>, <code>!esquivar</code> y <code>!golpe</code>.</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <div>
+            <h3>Crea o copia técnicas gratis</h3>
+            <p>Usa <code>!tecnica Nombre</code> (+ imagen) para inventar cartas balanceadas o <code>/explorar</code> para copiar las del canal.</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <div>
+            <h3>Arma tu mazo y pelea</h3>
+            <p>Equipa 10 cartas con <code>/mazo modificar</code> (mín. 2 Ataques) y reta a alguien con <code>/vs 1vs1</code>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REGISTRO Y POSES -->
+    <section id="registro">
+      <div class="sec-head">
+        <div class="sec-kicker">Primeros pasos</div>
+        <h2>Registro, Personajes y Poses</h2>
+        <p>Puedes tener múltiples personajes y cambiar entre ellos en cualquier momento.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin-bottom:8px">🧍 Registrar y gestionar</h3>
+          <p style="font-size:0.9rem;color:var(--muted)">
+            <strong style="color:var(--text)">Registro inicial:</strong><br/>
+            <code>!yo NombreDelPersonaje</code> + adjunta tu imagen.
+          </p>
+          <p style="font-size:0.9rem;color:var(--muted);margin-top:8px">
+            <strong style="color:var(--text)">Añadir otro personaje:</strong><br/>
+            <code>!nuevo OtroNombre</code> + adjunta su imagen. Tu personaje anterior se guarda automáticamente.
+          </p>
+          <p style="font-size:0.9rem;color:var(--muted);margin-top:8px">
+            <strong style="color:var(--text)">Cambiar, ver stats o borrar:</strong><br/>
+            <code>/personaje stats</code> · <code>/personaje cambiar</code> · <code>/personaje eliminar</code>
+          </p>
+          <div class="callout">
+            ⚠️ <strong>Regla importante:</strong> NO uses guiones (<code>-</code>) en el nombre de tu personaje ni de tus técnicas (máx. 40 caracteres).
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom:4px">📸 Poses personalizadas en combate</h3>
+          <p style="font-size:0.86rem;color:var(--muted)">Adjunta una imagen o GIF con cualquiera de estos comandos para lucir tus animaciones durante la pelea:</p>
+          <div class="pose-list">
+            <div class="pose-item">
+              <div class="pose-icon">🏆</div>
+              <div><strong><code>!victoria</code></strong><span>Al ganar un combate</span></div>
+            </div>
+            <div class="pose-item">
+              <div class="pose-icon">💀</div>
+              <div><strong><code>!derrota</code></strong><span>Al caer derrotado</span></div>
+            </div>
+            <div class="pose-item">
+              <div class="pose-icon">🔋</div>
+              <div><strong><code>!recargar</code></strong><span>Al usar Recargar Energía</span></div>
+            </div>
+            <div class="pose-item">
+              <div class="pose-icon">💨</div>
+              <div><strong><code>!esquivar</code></strong><span>Al intentar o acertar Esquivar</span></div>
+            </div>
+            <div class="pose-item">
+              <div class="pose-icon">👊</div>
+              <div><strong><code>!golpe</code></strong><span>Al atacar con Golpe Simple</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout ok">
+        📚 <strong>Biblioteca comunitaria gratis:</strong> al crear una técnica con <code>!tecnica</code> puedes guardarla solo para ti, publicarla en el canal, o ambas. Cualquier jugador puede usar <code>/explorar</code> en ese canal para copiarla gratis a su colección (máx. <strong>25 técnicas</strong> por personaje).
+      </div>
+    </section>
+
+    <!-- TIPOS DE CARTAS Y CALCULADORA -->
+    <section id="cartas">
+      <div class="sec-head">
+        <div class="sec-kicker">Construcción de mazo</div>
+        <h2>Tipos de Cartas y Presupuestos</h2>
+        <p>No hay moneda ni farmeo: el balance viene del presupuesto de energía de cada carta. Tu mazo lleva <strong>10 cartas</strong> (mín. 2 de Ataque, sin límite de Defensas ni Apoyos).</p>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="t-ataque">⚔️ Ataque</button>
+        <button class="tab-btn" data-tab="t-defensa">🛡️ Defensa</button>
+        <button class="tab-btn" data-tab="t-pot">⏫ Potenciadora</button>
+        <button class="tab-btn" data-tab="t-anti">🔻 AntiPot.</button>
+        <button class="tab-btn" data-tab="t-elem">🌐 Dominio</button>
+        <button class="tab-btn" data-tab="t-basicas">⚡ Básicas</button>
+      </div>
+
+      <div class="card">
+        <div id="t-ataque" class="tab-panel active">
+          <h3>⚔️ Ataque</h3>
+          <p style="font-size:0.9rem;color:var(--muted);margin-top:6px">
+            Elige un <strong>Elemento</strong> y un <strong>Coste de ENG (1–10)</strong>. Reparte tus puntos entre:
+          </p>
+          <ul style="font-size:0.9rem;color:var(--muted);padding-left:18px;margin-top:8px">
+            <li><strong>Potencia (1–100):</strong> cuesta <code>1 pt</code> c/u. Decide quién gana el choque.</li>
+            <li><strong>Daño (1–10):</strong> cuesta <code>10 pts</code> c/u. Es la vida que quitas al rival.</li>
+          </ul>
+          <p style="font-size:0.86rem;color:var(--cyan);margin-top:10px">
+            <strong>Fórmula:</strong> <code>Presupuesto = 20 + (ENG × 20)</code>
+          </p>
+        </div>
+
+        <div id="t-defensa" class="tab-panel">
+          <h3>🛡️ Defensa (Tanque o Parry)</h3>
+          <p style="font-size:0.9rem;color:var(--muted);margin-top:6px">
+            Elige <strong>Elemento</strong>, <strong>Coste ENG (1–8)</strong> y tu <strong>Estilo de Defensa</strong>:
+          </p>
+          <ul style="font-size:0.9rem;color:var(--muted);padding-left:18px;margin-top:8px">
+            <li><strong>🛡️ Tanque:</strong> más amortiguación y recupera <strong>+2 ENG</strong> (Δ≥35) o <strong>+1 ENG</strong> (Δ+11..+34) al ganar.</li>
+            <li><strong>⚔️ Parry:</strong> menos amortiguación, pero devuelve <strong>40%</strong> (Δ≥35) o <strong>20%</strong> (Δ+11..+34) del daño al atacante.</li>
+            <li><strong>Potencia (1–100):</strong> <code>1 pt</code> c/u · <strong>Protección (1–10):</strong> <code>10 pts</code> c/u.</li>
+          </ul>
+          <p style="font-size:0.86rem;color:var(--cyan);margin-top:10px">
+            <strong>Fórmula:</strong> <code>Presupuesto = 20 + (ENG × 22)</code>
+          </p>
+        </div>
+
+        <div id="t-pot" class="tab-panel">
+          <h3>⏫ Potenciadora (3 subtipos)</h3>
+          <p style="font-size:0.9rem;color:var(--muted);margin-top:6px">
+            Se elige como <strong>apoyo opcional</strong> junto a tu acción principal. Tiene 3 subtipos:
+          </p>
+          <ul style="font-size:0.9rem;color:var(--muted);padding-left:18px;margin-top:8px">
+            <li><strong>⚡ Transformación / Buff:</strong> reparte puntos en <code>PWR</code> (+0.05 = 5 pts), <code>HP</code> (+0.5 = 4 pts), <code>Daño</code> (+1 = 10 pts) y <code>Prot</code> (+1 = 8 pts). Si pones <code>Mant. 0</code> dura <strong>1 turno</strong> (post-choque); si pones <code>Mant. 1–4</code> es <strong>sostenida</strong> hasta tocar <code>1 ENG</code> (al apagarse, los stats vuelven a base pero el HP curado se conserva).</li>
+            <li><strong>👁️ Reflejos (mismo turno):</strong> <em>Reflejos I</em> (3 ENG → eliges 2 rangos en Esquivar) o <em>Reflejos II</em> (5 ENG → 3 rangos). Si no tienes ENG suficiente, se desperdicia en 1 rango.</li>
+            <li><strong>🩸 Recarga por Sacrificio HP:</strong> paga vida para ganar ENG al instante: <code>-2 HP → +2 ENG</code>, <code>-4 HP → +4 ENG</code>, <code>-7 HP → +6 ENG</code> o <code>-11 HP → +8 ENG</code>. Nunca te mata (falla si HP ≤ sacrificio).</li>
+          </ul>
+          <p style="font-size:0.86rem;color:var(--cyan);margin-top:10px">
+            <strong>Fórmula (Buff):</strong> <code>Presupuesto = (Ini × 10) + (Mant × 18)</code>
+          </p>
+        </div>
+
+        <div id="t-anti" class="tab-panel">
+          <h3>🔻 AntiPotenciadora</h3>
+          <p style="font-size:0.9rem;color:var(--muted);margin-top:6px">
+            Usa la misma fórmula de presupuesto que los Buffs, pero para <strong>debilitar al rival</strong>:
+          </p>
+          <ul style="font-size:0.9rem;color:var(--muted);padding-left:18px;margin-top:8px">
+            <li>Reduce <code>PWR</code>, <code>HP</code>, <code>Daño</code> o <code>Protección</code> del oponente.</li>
+            <li>Solo con <code>Mant. 0</code> (1 turno) puede drenar <strong>ENG rival</strong> (<code>-1 ENG = 10 pts</code>).</li>
+            <li>Si es <strong>sostenida</strong> (Mant. 1–4), el mantenimiento se te cobra a ti y la maldición termina si tocas <code>1 ENG</code>.</li>
+          </ul>
+          <p style="font-size:0.86rem;color:var(--cyan);margin-top:10px">
+            <strong>Fórmula:</strong> <code>Presupuesto = (Ini × 10) + (Mant × 18)</code>
+          </p>
+        </div>
+
+        <div id="t-elem" class="tab-panel">
+          <h3>🌐 Dominio Elemental</h3>
+          <p style="font-size:0.9rem;color:var(--muted);margin-top:6px">
+            Despliega un campo que modifica un elemento en <strong>ambos bandos</strong> (arma de doble filo):
+          </p>
+          <ul style="font-size:0.9rem;color:var(--muted);padding-left:18px;margin-top:8px">
+            <li><strong>Mejoras/penalizaciones:</strong> Potencia, Daño y Protección de <code>-30%</code> a <code>+30%</code>, y Coste ENG elemental de <code>-1</code> a <code>+1</code>.</li>
+            <li><strong>Duración:</strong> <code>Mant. 0</code> = <strong>3 turnos fijos</strong> (coste 1 ENG). <code>Mant. 1–2</code> = <strong>sostenido</strong> hasta que toques 1 ENG (coste inicial 2 ENG).</li>
+            <li>Solo puede haber <strong>1 Dominio activo</strong>; el nuevo reemplaza al anterior.</li>
+          </ul>
+        </div>
+
+        <div id="t-basicas" class="tab-panel">
+          <h3>⚡ Acciones Básicas (Siempre disponibles · 0 ENG)</h3>
+          <ul style="font-size:0.9rem;color:var(--muted);padding-left:18px;margin-top:8px">
+            <li><strong>👊 Golpe Simple:</strong> <code>15 Potencia</code> · <code>2 Daño</code> (<code>+1</code> con <em>Artista Marcial</em>, y <code>+1 extra</code> si golpea a un rival en <em>Recargar</em> o que falló <em>Esquivar</em>).</li>
+            <li><strong>💨 Esquivar:</strong> <code>0 cooldown</code>. Elige 1 de los 7 rangos de potencia del rival. Si aciertas: <strong>0 daño y +1 ENG</strong>.</li>
+            <li><strong>🔋 Recargar Energía:</strong> recupera <strong>+4 ENG</strong> (hasta tu máximo).</li>
+          </ul>
+        </div>
+
+        <!-- Calculadora Interactiva -->
+        <div class="calc-box">
+          <h3>🧮 Calculadora rápida de Presupuesto (!tecnica)</h3>
+          <div class="calc-row">
+            <select id="calc-type" class="calc-select" aria-label="Tipo de técnica">
+              <option value="ataque">⚔️ Ataque (20 + ENG × 20)</option>
+              <option value="defensa">🛡️ Defensa (20 + ENG × 22)</option>
+              <option value="apoyo">⏫ Potenciadora / AntiPot. (Ini × 10 + Mant × 18)</option>
+            </select>
+          </div>
+          <div class="calc-row">
+            <label for="calc-eng"><span id="calc-eng-lbl">Coste ENG</span><span id="calc-eng-val">3 🔋</span></label>
+            <input type="range" id="calc-eng" min="1" max="10" value="3" />
+          </div>
+          <div class="calc-row" id="calc-mant-row" style="display:none">
+            <label for="calc-mant"><span>Mantenimiento / turno</span><span id="calc-mant-val">0 🔋/t (Fija 1t)</span></label>
+            <input type="range" id="calc-mant" min="0" max="4" value="0" />
+          </div>
+          <div class="calc-out">
+            <div>
+              <div style="font-size:0.75rem;color:var(--muted);text-transform:uppercase;font-weight:700">Presupuesto total</div>
+              <div class="calc-pts" id="calc-pts">80 pts</div>
+            </div>
+            <div class="calc-hint" id="calc-hint">Ej: 50 Pot + 3 Daño (30 pts)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MECÁNICAS DE COMBATE -->
+    <section id="combate">
+      <div class="sec-head">
+        <div class="sec-kicker">Reglas PvP v2</div>
+        <h2>¿Cómo funciona el Combate?</h2>
+        <p>Sin bloqueos artificiales: todo se puede usar, pero exceder tus límites tiene consecuencias claras.</p>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-box"><div class="stat-val">25</div><div class="stat-lbl">HP base</div></div>
+        <div class="stat-box"><div class="stat-val">6 / 10</div><div class="stat-lbl">ENG inicio / máx*</div></div>
+        <div class="stat-box"><div class="stat-val">+2</div><div class="stat-lbl">ENG pasivo / ronda</div></div>
+        <div class="stat-box"><div class="stat-val">1</div><div class="stat-lbl">Piso mínimo ENG</div></div>
+      </div>
+      <p style="font-size:0.78rem;color:var(--muted);margin:-6px 0 14px;text-align:center">
+        * Con el buff <strong>6 Ojos</strong> tu ENG máximo sube a <strong>12</strong>.
+      </p>
+
+      <details class="acc" open>
+        <summary>⚔️ Choque Ataque vs Ataque (3 zonas)</summary>
+        <div class="acc-body">
+          La diferencia de potencia efectiva es <strong>Δ = |Potencia A − Potencia B|</strong> (tras aplicar PWR y ventaja elemental):
+          <ul>
+            <li><strong>Colisión pareja (Δ ≤ 10):</strong> ambos conectan <strong>75%</strong> de su daño (mín. 1). <em>Pasiva Aire: +5 Pot para desempatar.</em></li>
+            <li><strong>Ventaja clara (11 ≤ Δ &lt; 35):</strong> ganador <strong>100%</strong>, perdedor <strong>50%</strong> (mín. 1).</li>
+            <li><strong>Aplastamiento (Δ ≥ 35):</strong> ganador <strong>100%</strong>, perdedor <strong>0%</strong> (anulado).</li>
+          </ul>
+          <p style="margin-top:8px">Las <strong>pasivas elementales</strong> se activan al lograr <em>Ventaja clara</em> o <em>Aplastamiento</em>.</p>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>🛡️ Integridad Defensiva + Tanque vs Parry</summary>
+        <div class="acc-body">
+          No hay tope de defensas en el mazo, pero defender seguido desgasta tu <strong>Integridad Defensiva</strong>:
+          <p style="margin:8px 0;color:var(--gold);font-weight:800;font-size:0.95rem">100% → 75% → 50% → 25% → 10%</p>
+          Si pasan <strong>3 turnos sin defender</strong>, tu Integridad se restaura al <strong>100%</strong> (verás tu imagen de personaje en el resumen).
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Δ (Def − Atk)</th><th>🛡️ Tanque</th><th>⚔️ Parry</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>≥ +35 (Aplast.)</td><td>100% + <strong>+2 ENG</strong></td><td>100% + devuelve <strong>40%</strong> daño</td></tr>
+                <tr><td>+11 a +34</td><td>85% + <strong>+1 ENG</strong></td><td>80% + devuelve <strong>20%</strong> daño</td></tr>
+                <tr><td>0 a +10 (Pareja)</td><td>70%</td><td>60%</td></tr>
+                <tr><td>−1 a −10 (Pareja)</td><td>40%</td><td>25%</td></tr>
+                <tr><td>−11 a −34</td><td>20%</td><td>10%</td></tr>
+                <tr><td>≤ −35 (Ruptura)</td><td>0% + <strong>-1 Int. extra</strong></td><td>0% + <strong>-1 Int. extra</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin-top:8px;font-size:0.82rem">Cálculo: <code>Bloqueado = round(min(DañoAtk, ProtEfectiva) × %)</code>.</p>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>⚠️ Sobrecarga Proporcional y Agotamiento</summary>
+        <div class="acc-body">
+          Nunca te bloqueamos una carta por falta de energía. Si usas un Ataque, Defensa o Apoyo costando más ENG del que tienes:
+          <ul>
+            <li>Sus stats/beneficios se escalan por <code>ratio = ENG disponible / Coste</code> (mín. 5% en Atk/Def, 10% en Apoyo).</li>
+            <li>El elemento <strong>⚪ Neutro</strong> sufre solo la <strong>mitad</strong> de la penalización.</li>
+            <li>Tu ENG baja a <strong>1</strong> y quedas <strong>Agotado</strong> (solo regeneras <code>+1 ENG</code> al final de esa ronda en lugar de +2).</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>✨ Activación Post-Choque de Apoyos</summary>
+        <div class="acc-body">
+          Puedes elegir <strong>1 carta de Apoyo</strong> junto con tu acción principal cada turno.
+          <ul>
+            <li>Primero ocurre el choque principal y <strong>después</strong> se activa el apoyo, así tu rival siempre lo ve venir para el próximo turno.</li>
+            <li><strong>Excepción:</strong> 👁️ <em>Reflejos</em> se aplica en el <strong>mismo turno</strong> si eliges <em>Esquivar</em>.</li>
+            <li>Los apoyos <strong>sostenidos</strong> cobran mantenimiento al fin de ronda; si tocas <code>1 ENG</code>, se apagan y todos los bonos de estado vuelven a base (el <strong>HP curado sí se mantiene</strong>).</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>💨 Los 7 Rangos de Esquivar (0 cooldown)</summary>
+        <div class="acc-body">
+          Para esquivar debes predecir el rango en el que caerá la <strong>Potencia final</strong> del ataque enemigo:
+          <div class="range-chips">
+            <div class="range-chip"><b>1 – 30</b><span>Golpe simple / Sobrecarga</span></div>
+            <div class="range-chip"><b>31 – 55</b><span>Ligero</span></div>
+            <div class="range-chip"><b>56 – 70</b><span>Medio-bajo</span></div>
+            <div class="range-chip"><b>71 – 85</b><span>Medio-alto</span></div>
+            <div class="range-chip"><b>86 – 100</b><span>Fuerte</span></div>
+            <div class="range-chip"><b>101 – 125</b><span>Potenciado / Ventaja</span></div>
+            <div class="range-chip"><b>126+</b><span>Extremo / Definitiva</span></div>
+          </div>
+          <p style="margin-top:8px">Si aciertas: <strong>0 daño y +1 ENG</strong>. Si fallas, recibes el daño completo (<strong>+1 extra</strong> si era Golpe Simple).</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- ELEMENTOS INTERACTIVO -->
+    <section id="elementos">
+      <div class="sec-head">
+        <div class="sec-kicker">Matriz Elemental</div>
+        <h2>Los 13 Elementos y sus Pasivas</h2>
+        <p>Ventajas suaves para que la estrategia siempre importe: <strong>Alta ×1.30</strong> · <strong>Media ×1.20</strong> · <strong>Baja ×1.10</strong>. Toca cualquier elemento:</p>
+      </div>
+
+      <div class="el-grid" id="el-grid"></div>
+      <div class="el-detail" id="el-detail"></div>
+    </section>
+
+    <!-- BUFFS DE MAZO -->
+    <section id="buffs">
+      <div class="sec-head">
+        <div class="sec-kicker">Sinergias</div>
+        <h2>Los 13 Buffs de Mazo</h2>
+        <p>Se activan automáticamente al iniciar combate según las 10 cartas equipadas. Los buffs de la misma línea se reemplazan (no se acumulan).</p>
+      </div>
+
+      <div class="grid-3" id="buffs-grid"></div>
+    </section>
+
+    <!-- COMANDOS -->
+    <section id="comandos">
+      <div class="sec-head">
+        <div class="sec-kicker">Referencia completa</div>
+        <h2>Todos los Comandos</h2>
+        <p>Filtra por categoría para encontrar lo que necesitas en segundos.</p>
+      </div>
+
+      <div class="tabs" id="cmd-tabs">
+        <button class="tab-btn active" data-cat="todos">Todos</button>
+        <button class="tab-btn" data-cat="registro">Registro</button>
+        <button class="tab-btn" data-cat="mazo">Técnicas y Mazo</button>
+        <button class="tab-btn" data-cat="pvp">Combate PvP</button>
+        <button class="tab-btn" data-cat="extras">Info y Extras</button>
+      </div>
+
+      <div id="cmd-list"></div>
+    </section>
+
+    <footer>
+      <p><strong>Legends Power Z v2</strong> — Hecho para pelear con estrategia y creatividad.</p>
+    </footer>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="Navegación principal">
+    <a href="#inicio" class="active"><span class="ico">🏠</span><span>Inicio</span></a>
+    <a href="#cartas"><span class="ico">🎴</span><span>Cartas</span></a>
+    <a href="#combate"><span class="ico">⚔️</span><span>Combate</span></a>
+    <a href="#elementos"><span class="ico">🔥</span><span>Elem.</span></a>
+    <a href="#comandos"><span class="ico">⌨️</span><span>Cmds</span></a>
+  </nav>
+
+  <script>
+    // Datos exactos desde Functions/combatEngine.js
+    const ELEMENTOS = {
+      Fuego: { em: "🔥", pasiva: "Quemadura", desc: "Al imponerse: rival pierde 1 HP al final de 2 turnos." },
+      Agua: { em: "💧", pasiva: "Flujo", desc: "Al imponerse: +1 ENG y limpia Quemadura propia." },
+      Tierra: { em: "🧱", pasiva: "Firmeza", desc: "Al defender: no baja Integridad (c/2 turnos). Al atacar: -1 próximo daño recibido." },
+      Aire: { em: "🌪️", pasiva: "Velocidad", desc: "+5 Potencia en colisiones parejas y vuelve antes en el mazo (pos. 7)." },
+      Plasma: { em: "⚡", pasiva: "Perforación", desc: "Ignora 50% de Protección y baja 1 nivel extra de Integridad rival." },
+      Vida: { em: "🌱", pasiva: "Vigor", desc: "Al imponerse: +1 HP (Ventaja clara) o +2 HP (Aplastamiento)." },
+      Muerte: { em: "💀", pasiva: "Herida", desc: "Al imponerse: curaciones del rival reducidas a la mitad por 2 turnos." },
+      Neutro: { em: "⚪", pasiva: "Fundamento", desc: "Neutraliza Caos (×1.0) y sufre solo la mitad de penalización en Sobrecarga." },
+      Caos: { em: "⚛️", pasiva: "Anomalía", desc: "Multiplicador aleatorio (×0.90 a ×1.25). Al imponerse: 1 efecto menor aleatorio." },
+      Luz: { em: "☀️", pasiva: "Purificación", desc: "Al imponerse: limpia 1 estado negativo y +0.05 PWR el próximo turno." },
+      Oscuridad: { em: "🌑", pasiva: "Drenaje", desc: "Al imponerse: roba 1 ENG al rival (piso 1)." },
+      EspacioTemporal: { em: "⏳", pasiva: "Distorsión", desc: "Al imponerse: rival no regenera +2 ENG pasivo el próximo turno." },
+      YinYang: { em: "🌗", pasiva: "Equilibrio", desc: "Con menos HP: +10% Potencia y +1 Daño. Con ≥ HP: -1 daño recibido." }
+    };
+
+    const TABLA = {
+      Fuego: { YinYang: 1.3, Vida: 1.3, Aire: 1.2, Muerte: 1.1 },
+      Agua: { YinYang: 1.3, Fuego: 1.3, Tierra: 1.2 },
+      Tierra: { YinYang: 1.3, Aire: 1.3, Luz: 1.3, Fuego: 1.2, Plasma: 1.1 },
+      Aire: { YinYang: 1.3, Plasma: 1.2, Muerte: 1.2 },
+      Plasma: { YinYang: 1.3, Agua: 1.3, Vida: 1.3, Muerte: 1.2 },
+      Vida: { Agua: 1.2, Tierra: 1.2, Luz: 1.2, YinYang: 1.1 },
+      Muerte: { Vida: 1.3, Luz: 1.2, Tierra: 1.2, YinYang: 1.1 },
+      Luz: { Oscuridad: 1.3, EspacioTemporal: 1.3, Agua: 1.1 },
+      Oscuridad: { EspacioTemporal: 1.3, Vida: 1.2, Fuego: 1.1, Plasma: 1.1 },
+      EspacioTemporal: { Neutro: 1.3, Tierra: 1.3, Fuego: 1.2, Agua: 1.2, Plasma: 1.2, Vida: 1.2, Aire: 1.1, Muerte: 1.1 },
+      YinYang: { EspacioTemporal: 1.3, Luz: 1.3, Oscuridad: 1.3, Neutro: 1.1, Caos: 1.1 }
+    };
+
+    const BUFFS = [
+      { em: "🌋", nombre: "Afinidad Elemental", tag: "Elemento", req: "3+ Atk/Def del mismo elemento", eff: "+3% Potencia por cada carta de ese elemento en tu mazo." },
+      { em: "🎛️", nombre: "Especialización", tag: "Línea ENG", req: "4–5 Atk/Def del mismo elemento", eff: "-1 ENG de coste en ese elemento (mín. 1)." },
+      { em: "👁‍🗨", nombre: "6 Ojos", tag: "Reemplaza Esp.", req: "6+ Atk/Def del mismo elemento", eff: "-1 ENG en ese elemento (mín. 1) y +2 ENG Máx (de 10 a 12)." },
+      { em: "🤬", nombre: "Agresivo", tag: "Línea Atk", req: "5–6 cartas de Ataque", eff: "+1 Daño en todas tus cartas de Ataque." },
+      { em: "🧨", nombre: "Berserker", tag: "Reemplaza Agr.", req: "7+ cartas de Ataque", eff: "+2 Daño en Ataques, pero empiezas con Integridad Defensiva al 75%." },
+      { em: "☄️", nombre: "Doctrina Egoísta", tag: "Defensa", req: "4+ cartas de Defensa", eff: "+1 Protección y +5% Potencia en Defensas (no altera Integridad)." },
+      { em: "❄️", nombre: "Avatar Maestro", tag: "Versátil", req: "5+ elementos distintos en Atk/Def", eff: "+1 Daño, +1 Protección y +5% Potencia en Atk/Def." },
+      { em: "🥋", nombre: "Artista Marcial", tag: "Neutro", req: "3+ Neutro y 0 Dominios", eff: "+10% Potencia en cartas Neutras y Golpe Simple +1 Daño." },
+      { em: "🌤️", nombre: "Restricción Celestial", tag: "Reemplaza 3↓", req: "0 Pot., 0 Anti. y 0 Dominios", eff: "+0.20 PWR, +3 HP Máx (28 HP) y +1 ENG inicial." },
+      { em: "🗿", nombre: "Impoluto", tag: "Puro", req: "0 Potenciadoras", eff: "+3 HP Máx (28 HP)." },
+      { em: "🌟", nombre: "Honorable", tag: "Puro", req: "0 AntiPotenciadoras", eff: "+2 ENG inicial." },
+      { em: "✊", nombre: "Con sus manos", tag: "Puro", req: "0 Dominios Elementales", eff: "+0.08 PWR base." },
+      { em: "🧠", nombre: "Hechicero", tag: "Apoyo", req: "3+ cartas de Apoyo", eff: "-1 ENG al coste inicial de cartas de Apoyo (mín. 1)." }
+    ];
+
+    const COMANDOS = [
+      { cat: "registro", tipo: "prefix", cmd: "!yo Nombre [+imagen]", desc: "Crea tu perfil o edita tu nombre/imagen. Recibes 10 técnicas iniciales aleatorias." },
+      { cat: "registro", tipo: "prefix", cmd: "!nuevo Nombre [+imagen]", desc: "Registra un nuevo personaje adicional y guarda tu personaje anterior." },
+      { cat: "registro", tipo: "prefix", cmd: "!victoria [+imagen]", desc: "Guarda tu pose personalizada al ganar un combate." },
+      { cat: "registro", tipo: "prefix", cmd: "!derrota [+imagen]", desc: "Guarda tu pose personalizada al caer derrotado." },
+      { cat: "registro", tipo: "prefix", cmd: "!recargar [+imagen]", desc: "Guarda tu pose personalizada al usar Recargar Energía." },
+      { cat: "registro", tipo: "prefix", cmd: "!esquivar [+imagen]", desc: "Guarda tu pose personalizada al usar Esquivar." },
+      { cat: "registro", tipo: "prefix", cmd: "!golpe [+imagen]", desc: "Guarda tu pose personalizada al atacar con Golpe Simple." },
+      { cat: "registro", tipo: "slash", cmd: "/personaje stats|cambiar|eliminar", desc: "Consulta stats/mazo, cambia entre tus personajes o elimina uno adicional." },
+      { cat: "mazo", tipo: "prefix", cmd: "!tecnica Nombre [+imagen]", desc: "Creador interactivo gratuito (Ataque, Defensa Tanque/Parry, Potenciadora, AntiPot. o Dominio)." },
+      { cat: "mazo", tipo: "slash", cmd: "/explorar [creador]", desc: "Explora y copia gratis las técnicas publicadas en el canal (máx. 25 en tu colección)." },
+      { cat: "mazo", tipo: "slash", cmd: "/explorar-eliminar", desc: "Elimina técnicas publicadas por ti en el canal (staff puede eliminar cualquiera)." },
+      { cat: "mazo", tipo: "slash", cmd: "/mazo modificar", desc: "Equipa exactamente 10 cartas para pelear (mín. 2 Ataques)." },
+      { cat: "mazo", tipo: "slash", cmd: "/mazo ver <tecnica>", desc: "Muestra la ficha completa e imagen de una técnica de tu colección." },
+      { cat: "mazo", tipo: "slash", cmd: "/mazo eliminar <tecnica>", desc: "Borra una técnica de tu colección (mín. 10 restantes)." },
+      { cat: "mazo", tipo: "slash", cmd: "/mazo-regalar usuario|personaje", desc: "Transfiere una técnica no equipada a otro jugador o personaje propio." },
+      { cat: "pvp", tipo: "slash", cmd: "/vs 1vs1 <usuario> [music]", desc: "Duelo clásico uno contra uno con música opcional." },
+      { cat: "pvp", tipo: "slash", cmd: "/vs 1vs2 <op1> <op2> [music]", desc: "Enfrenta a dos rivales simultáneamente." },
+      { cat: "pvp", tipo: "slash", cmd: "/vs 2vs1 <compañero> <op> [music]", desc: "Haz equipo con un aliado contra un rival." },
+      { cat: "pvp", tipo: "slash", cmd: "/vs 2vs2 <comp> <op1> <op2> [music]", desc: "Combate por parejas con selección táctica de emparejamientos." },
+      { cat: "extras", tipo: "slash", cmd: "/info elementos|buffs|comandos", desc: "Consulta rápida dentro de Discord." },
+      { cat: "extras", tipo: "prefix", cmd: "!music-pvp Nombre [+audio]", desc: "Sube una pista MP3 para seleccionar en combates PvP." },
+      { cat: "extras", tipo: "slash", cmd: "/music-pvp", desc: "Gestiona la lista de música PvP del servidor." },
+      { cat: "extras", tipo: "slash", cmd: "/3enraya", desc: "Minijuego infinito de 3 en raya (regla FIFO de 3 fichas por jugador)." }
+    ];
+
+    // Tabs de cartas
+    document.querySelectorAll('#cartas .tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#cartas .tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('#cartas .tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Calculadora de presupuesto
+    const calcType = document.getElementById('calc-type');
+    const calcEng = document.getElementById('calc-eng');
+    const calcMant = document.getElementById('calc-mant');
+    const calcMantRow = document.getElementById('calc-mant-row');
+    const calcEngLbl = document.getElementById('calc-eng-lbl');
+    const calcEngVal = document.getElementById('calc-eng-val');
+    const calcMantVal = document.getElementById('calc-mant-val');
+    const calcPts = document.getElementById('calc-pts');
+    const calcHint = document.getElementById('calc-hint');
+
+    function updateCalc() {
+      const t = calcType.value;
+      if (t === 'defensa') {
+        calcEng.max = 8;
+        if (Number(calcEng.value) > 8) calcEng.value = 8;
+      } else {
+        calcEng.max = 10;
+      }
+      const eng = Number(calcEng.value);
+      const mant = Number(calcMant.value);
+      calcEngVal.textContent = `${eng} 🔋`;
+      calcMantVal.textContent = mant === 0 ? '0 🔋/t (Fija 1t)' : `${mant} 🔋/t (Sostenida)`;
+
+      if (t === 'ataque') {
+        calcMantRow.style.display = 'none';
+        calcEngLbl.textContent = 'Coste ENG (1–10)';
+        const pts = 20 + eng * 20;
+        const dmg = Math.min(10, Math.max(1, Math.floor((pts * 0.45) / 10)));
+        const pot = Math.min(100, pts - dmg * 10);
+        calcPts.textContent = `${pts} pts`;
+        calcHint.textContent = `Ej: ${pot} Pot + ${dmg} Daño (${pot + dmg * 10} pts)`;
+      } else if (t === 'defensa') {
+        calcMantRow.style.display = 'none';
+        calcEngLbl.textContent = 'Coste ENG (1–8)';
+        const pts = 20 + eng * 22;
+        const prot = Math.min(10, Math.max(1, Math.floor((pts * 0.45) / 10)));
+        const pot = Math.min(100, pts - prot * 10);
+        calcPts.textContent = `${pts} pts`;
+        calcHint.textContent = `Ej: ${pot} Pot + ${prot} Prot (${pot + prot * 10} pts)`;
+      } else {
+        calcMantRow.style.display = 'block';
+        calcEngLbl.textContent = 'Coste inicial ENG (1–10)';
+        const pts = eng * 10 + mant * 18;
+        calcPts.textContent = `${pts} pts`;
+        calcHint.textContent = `PWR 0.05 = 5 pts · HP 0.5 = 4 pts · Daño = 10 · Prot = 8`;
+      }
+    }
+    calcType.addEventListener('change', updateCalc);
+    calcEng.addEventListener('input', updateCalc);
+    calcMant.addEventListener('input', updateCalc);
+    updateCalc();
+
+    // Explorador de elementos
+    const elGrid = document.getElementById('el-grid');
+    const elDetail = document.getElementById('el-detail');
+
+    function renderElemento(nombre) {
+      const info = ELEMENTOS[nombre];
+      document.querySelectorAll('.el-btn').forEach(b => b.classList.toggle('active', b.dataset.el === nombre));
+
+      const fuertes = Object.entries(TABLA[nombre] || {}).sort((a, b) => b[1] - a[1]);
+      const debiles = [];
+      for (const [atq, map] of Object.entries(TABLA)) {
+        if (map[nombre]) debiles.push([atq, map[nombre]]);
+      }
+      debiles.sort((a, b) => b[1] - a[1]);
+
+      let fuertesHtml = '';
+      if (nombre === 'Neutro') {
+        fuertesHtml = '<span class="badge neu">Neutraliza ⚛️ Caos (×1.0)</span>';
+      } else if (nombre === 'Caos') {
+        fuertesHtml = '<span class="badge neu">🎲 ×0.90–×1.25 vs todos (menos ⚪ y 🌗)</span>';
+      } else if (fuertes.length === 0) {
+        fuertesHtml = '<span class="badge">Sin ventajas directas</span>';
+      } else {
+        fuertesHtml = fuertes.map(([t, m]) => `<span class="badge up">${ELEMENTOS[t].em} ${t} ×${m.toFixed(2)}</span>`).join('');
+      }
+
+      const debilesHtml = debiles.length === 0
+        ? '<span class="badge">Sin debilidades fijas</span>'
+        : debiles.map(([t, m]) => `<span class="badge down">${ELEMENTOS[t].em} ${t} ×${m.toFixed(2)}</span>`).join('');
+
+      elDetail.innerHTML = `
+        <div class="el-detail-head">
+          <div class="big-em">${info.em}</div>
+          <div>
+            <h3>${nombre}</h3>
+            <div style="font-size:0.82rem;color:var(--muted)">Pasiva: <strong style="color:var(--gold)">${info.pasiva}</strong></div>
+          </div>
+        </div>
+        <div class="el-passive">✨ ${info.desc}</div>
+        <div style="font-size:0.82rem;font-weight:700;color:var(--emerald)">⏫ Ventaja contra:</div>
+        <div class="badge-row" style="margin-bottom:10px">${fuertesHtml}</div>
+        <div style="font-size:0.82rem;font-weight:700;color:var(--crimson)">⏬ Débil contra:</div>
+        <div class="badge-row">${debilesHtml}</div>
+      `;
+    }
+
+    Object.entries(ELEMENTOS).forEach(([nombre, info]) => {
+      const btn = document.createElement('button');
+      btn.className = 'el-btn';
+      btn.dataset.el = nombre;
+      btn.innerHTML = `<span class="em">${info.em}</span><span>${nombre === 'EspacioTemporal' ? 'Espacio T.' : nombre}</span>`;
+      btn.addEventListener('click', () => renderElemento(nombre));
+      elGrid.appendChild(btn);
+    });
+    renderElemento('Fuego');
+
+    // Renderizar buffs
+    const buffsGrid = document.getElementById('buffs-grid');
+    buffsGrid.innerHTML = BUFFS.map(b => `
+      <div class="buff-card">
+        <div class="buff-card-top">
+          <h3>${b.em} ${b.nombre}</h3>
+          <span class="buff-tag">${b.tag}</span>
+        </div>
+        <div class="buff-req">${b.req}</div>
+        <div class="buff-eff">${b.eff}</div>
+      </div>
+    `).join('');
+
+    // Renderizar comandos con filtro
+    const cmdList = document.getElementById('cmd-list');
+    function renderComandos(cat) {
+      const items = cat === 'todos' ? COMANDOS : COMANDOS.filter(c => c.cat === cat);
+      cmdList.innerHTML = items.map(c => `
+        <div class="cmd-item">
+          <div class="cmd-line">
+            <span class="cmd-type ${c.tipo}">${c.tipo === 'prefix' ? 'Prefijo !' : 'Slash /'}</span>
+            <code>${c.cmd}</code>
+          </div>
+          <p>${c.desc}</p>
+        </div>
+      `).join('');
+    }
+    document.querySelectorAll('#cmd-tabs .tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#cmd-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderComandos(btn.dataset.cat);
+      });
+    });
+    renderComandos('todos');
+
+    // Resaltar navegación activa al hacer scroll
+    const navLinks = Array.from(document.querySelectorAll('.bottom-nav a, .top-links a'));
+    const sections = Array.from(document.querySelectorAll('main section[id]'));
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${id}`));
+        }
+      });
+    }, { rootMargin: '-35% 0px -55% 0px' });
+    sections.forEach(s => observer.observe(s));
+  </script>
+</body>
+</html>
