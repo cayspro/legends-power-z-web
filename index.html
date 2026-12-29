@@ -995,6 +995,9 @@
         <!-- Calculadora Interactiva -->
         <div class="calc-box">
           <h3>🧮 Calculadora rápida de Presupuesto (/tecnica)</h3>
+          <p style="font-size:0.84rem;color:var(--muted);margin-bottom:4px">
+            ⚡ <strong>Autoajuste en Discord:</strong> al crear o editar una técnica no necesitas sacar cuentas. Si tus stats superan el presupuesto actual, el <strong>ENG sube automáticamente</strong> y verás los <strong>puntos disponibles</strong>; si bajas el ENG, los stats se ajustan solos al límite de ese nivel.
+          </p>
           <div class="calc-row">
             <select id="calc-type" class="calc-select" aria-label="Tipo de técnica">
               <option value="ataque">⚔️ Ataque (20 + ENG × 20)</option>
@@ -1020,7 +1023,7 @@
         </div>
       </div>
       <div class="callout info">
-        ✏️ <strong>Edita tus cartas cuando quieras:</strong> usa <code>/mazo editar-carta &lt;técnica&gt; [imagen]</code> para cambiar su nombre (sin <code>-</code>), descripción, imagen/GIF (adjuntándola directo en el comando) o stats dentro del presupuesto v2. Si la técnica está equipada, tu mazo se actualiza automáticamente.
+        ✏️ <strong>Edita tus cartas cuando quieras:</strong> usa <code>/mazo editar-carta &lt;técnica&gt; [imagen]</code> para cambiar su nombre (sin <code>-</code>), descripción, imagen/GIF (adjuntándola directo en el comando) o stats con <strong>autoajuste de ENG/stats</strong> y contador de puntos disponibles. Si la técnica está equipada, tu mazo se actualiza automáticamente.
       </div>
     </section>
 
@@ -1274,25 +1277,26 @@
       { cat: "registro", tipo: "prefix", cmd: "!recargar [+imagen]", desc: "Alias clásico para tu pose al usar Recargar Energía." },
       { cat: "registro", tipo: "prefix", cmd: "!esquivar [+imagen]", desc: "Alias clásico para tu pose al usar Esquivar." },
       { cat: "registro", tipo: "prefix", cmd: "!golpe [+imagen]", desc: "Alias clásico para tu pose al usar Golpe Simple." },
-      { cat: "mazo", tipo: "slash", cmd: "/tecnica <nombre> <imagen> [tipo] [elemento] [descripcion]", desc: "Creador interactivo gratuito adjuntando imagen o GIF directo (Ataque, Defensa, Potenciadora, AntiPot. o Dominio)." },
+      { cat: "mazo", tipo: "slash", cmd: "/tecnica <nombre> <imagen> [tipo] [elemento] [descripcion]", desc: "Creador interactivo gratuito adjuntando imagen o GIF directo. Autoajusta ENG al subir stats, escala stats al bajar ENG y muestra los puntos disponibles." },
       { cat: "mazo", tipo: "prefix", cmd: "!tecnica Nombre [+imagen]", desc: "Alias clásico para el creador interactivo de técnicas." },
       { cat: "mazo", tipo: "slash", cmd: "/explorar [creador]", desc: "Explora y copia gratis las técnicas publicadas en el canal (máx. 25 en tu colección)." },
       { cat: "mazo", tipo: "slash", cmd: "/explorar-eliminar", desc: "Elimina técnicas publicadas por ti en el canal (staff puede eliminar cualquiera)." },
       { cat: "mazo", tipo: "slash", cmd: "/mazo modificar", desc: "Equipa exactamente 10 cartas para pelear (mín. 2 Ataques)." },
       { cat: "mazo", tipo: "slash", cmd: "/mazo ver <tecnica>", desc: "Muestra la ficha completa e imagen de una técnica de tu colección." },
-      { cat: "mazo", tipo: "slash", cmd: "/mazo editar-carta <tecnica> [imagen]", desc: "Edita nombre, descripción, imagen (adjunto opcional) y stats respetando el presupuesto v2." },
+      { cat: "mazo", tipo: "slash", cmd: "/mazo editar-carta <tecnica> [imagen]", desc: "Edita nombre, descripción, imagen (adjunto opcional) y stats con autoajuste automático de ENG y presupuesto v2." },
       { cat: "mazo", tipo: "slash", cmd: "/mazo eliminar <tecnica>", desc: "Borra una técnica de tu colección (mín. 10 restantes)." },
       { cat: "mazo", tipo: "slash", cmd: "/mazo-regalar usuario|personaje", desc: "Transfiere una técnica no equipada a otro jugador o personaje propio." },
-      { cat: "pvp", tipo: "slash", cmd: "/vs 1vs1 <usuario> [music]", desc: "Duelo clásico uno contra uno con música opcional." },
+      { cat: "pvp", tipo: "slash", cmd: "/vs 1vs1 <usuario> [music]", desc: "Duelo clásico uno contra uno con música opcional (tus pistas subidas aparecen primero con ⭐)." },
       { cat: "pvp", tipo: "slash", cmd: "/vs 1vs2 <op1> <op2> [music]", desc: "Enfrenta a dos rivales simultáneamente." },
       { cat: "pvp", tipo: "slash", cmd: "/vs 2vs1 <compañero> <op> [music]", desc: "Haz equipo con un aliado contra un rival." },
       { cat: "pvp", tipo: "slash", cmd: "/vs 2vs2 <comp> <op1> <op2> [music]", desc: "Combate por parejas con selección táctica de emparejamientos." },
-      { cat: "pvp", tipo: "slash", cmd: "/1vsnpc <nivel> <npc> [music]", desc: "Duelo PvE progresivo contra uno de los 140 NPCs para ganar 💠 Remanentes." },
-      { cat: "pvp", tipo: "slash", cmd: "/2vs2npc <compañero> <npc1> <npc2>", desc: "Enfrenta junto a un amigo a 2 NPCs desbloqueados por ambos (cuenta para los dos)." },
+      { cat: "pvp", tipo: "slash", cmd: "/1vsnpc <nivel> <npc> [music]", desc: "Duelo PvE progresivo contra uno de los 140 NPCs para ganar 💠 Remanentes (con música opcional)." },
+      { cat: "pvp", tipo: "slash", cmd: "/2vs2npc <compañero> <npc1> <npc2> [music]", desc: "Enfrenta junto a un amigo a 2 NPCs desbloqueados por ambos (cuenta para los dos, con música opcional)." },
       { cat: "pvp", tipo: "slash", cmd: "/npcs [nivel] [npc]", desc: "Despliega el menú interactivo de cualquier zona para ver NPCs, tu progreso y adquirir técnicas con 💠 Remanentes." },
       { cat: "extras", tipo: "slash", cmd: "/info elementos|buffs|comandos", desc: "Consulta rápida dentro de Discord." },
-      { cat: "extras", tipo: "prefix", cmd: "!music-pvp Nombre [+audio]", desc: "Sube una pista MP3 para seleccionar en combates PvP." },
-      { cat: "extras", tipo: "slash", cmd: "/music-pvp", desc: "Gestiona la lista de música PvP del servidor." },
+      { cat: "extras", tipo: "slash", cmd: "/music-pvp subir <nombre> <audio>", desc: "Sube una pista de audio adjunta (mp3, wav, ogg, m4a...) para combates PvP y PvE. Aparece primero con ⭐ en tus autocompletes." },
+      { cat: "extras", tipo: "slash", cmd: "/music-pvp ver|eliminar <musica>", desc: "Busca por nombre (priorizando tus pistas ⭐ primero) para escuchar o eliminar música PvP/PvE." },
+      { cat: "extras", tipo: "prefix", cmd: "!music-pvp Nombre [+audio]", desc: "Alias clásico para subir una pista de audio." },
       { cat: "extras", tipo: "slash", cmd: "/3enraya", desc: "Minijuego infinito de 3 en raya (regla FIFO de 3 fichas por jugador)." },
       { cat: "extras", tipo: "slash", cmd: "/npc-imagen <npc> [archivo|url]", desc: "Admin/Owner — cambia la imagen/GIF de cualquier NPC en MongoDB, caché, npcImages.json y su dashboard." }
     ];
