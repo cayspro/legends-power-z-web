@@ -629,6 +629,81 @@
     .cmd-type.slash { background: rgba(34, 211, 238, 0.18); color: var(--cyan); }
     .cmd-item p { font-size: 0.86rem; color: var(--muted); }
 
+    /* PvE Zone Explorer */
+    .npc-phase-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .npc-phase h4 {
+      font-size: 0.86rem;
+      margin-bottom: 8px;
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .npc-phase.elite h4 { color: var(--gold); }
+    .npc-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-soft);
+      font-size: 0.84rem;
+    }
+    .npc-row + .npc-row { margin-top: 6px; }
+    .npc-row-main { min-width: 0; }
+    .npc-row-main strong { color: var(--text); display: block; font-size: 0.88rem; }
+    .npc-row-main span { color: var(--muted); font-size: 0.75rem; }
+    .npc-row-stats {
+      text-align: right;
+      flex-shrink: 0;
+      font-size: 0.75rem;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+    .npc-row-stats b { color: var(--text); }
+    .zone-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin: 14px 0;
+    }
+    .zone-btn {
+      min-height: 54px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-soft);
+      color: var(--text);
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-align: left;
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-weight: 700;
+      transition: all 0.16s;
+    }
+    .zone-btn .em { font-size: 1.25rem; flex-shrink: 0; }
+    .zone-btn small { display: block; font-size: 0.68rem; color: var(--muted); font-weight: 600; }
+    .zone-btn.active {
+      background: linear-gradient(145deg, rgba(157, 78, 221, 0.38), rgba(0, 180, 255, 0.18));
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 1px var(--cyan) inset;
+    }
+    @media (min-width: 600px) {
+      .npc-phase-grid { grid-template-columns: repeat(2, 1fr); }
+      .zone-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (min-width: 840px) {
+      .zone-grid { grid-template-columns: repeat(5, 1fr); }
+    }
+
     /* Sticky Mobile Bottom Nav */
     .bottom-nav {
       position: fixed;
@@ -702,6 +777,7 @@
         <a href="#combate">Combate</a>
         <a href="#elementos">Elementos</a>
         <a href="#buffs">Buffs</a>
+        <a href="#pve">PvE</a>
         <a href="#comandos">Comandos</a>
       </nav>
     </div>
@@ -713,11 +789,12 @@
       <div class="pill">✨ 100% Gratuito · Creatividad sin farmear</div>
       <h1>Legends Power Z</h1>
       <p>
-        Combate PvP táctico por turnos en Discord (<strong>1vs1, 1vs2, 2vs1 y 2vs2</strong>).
-        Crea tus propias técnicas <strong>gratis</strong>, compártelas en los canales y domina los 13 elementos.
+        Combate PvP táctico por turnos (<strong>1vs1, 1vs2, 2vs1 y 2vs2</strong>) y campaña PvE de <strong>14 zonas y 140 NPCs</strong>.
+        Crea tus propias técnicas <strong>gratis</strong>, gana <strong>💠 Remanentes</strong> y domina los 13 elementos.
       </p>
       <div class="hero-cta">
         <a href="#registro" class="btn btn-primary">🚀 Empezar ahora</a>
+        <a href="#pve" class="btn btn-ghost">🗺️ Campaña PvE</a>
         <a href="#elementos" class="btn btn-ghost">🎴 Ver elementos</a>
       </div>
 
@@ -739,15 +816,15 @@
         <div class="step-card">
           <div class="step-num">3</div>
           <div>
-            <h3>Crea o copia técnicas gratis</h3>
-            <p>Usa <code>!tecnica Nombre</code> (+ imagen) para inventar cartas balanceadas o <code>/explorar</code> para copiar las del canal.</p>
+            <h3>Crea, edita o copia gratis</h3>
+            <p>Usa <code>!tecnica Nombre</code> (+ imagen), <code>/mazo editar-carta</code> o <code>/explorar</code> en cada canal.</p>
           </div>
         </div>
         <div class="step-card">
           <div class="step-num">4</div>
           <div>
-            <h3>Arma tu mazo y pelea</h3>
-            <p>Equipa 10 cartas con <code>/mazo modificar</code> (mín. 2 Ataques) y reta a alguien con <code>/vs 1vs1</code>.</p>
+            <h3>PvP y Progresión PvE</h3>
+            <p>Equipa 10 cartas con <code>/mazo modificar</code> y reta a jugadores (<code>/vs 1vs1</code>) o a los 140 NPCs (<code>/1vsnpc</code>, <code>/2vs2npc</code>).</p>
           </div>
         </div>
       </div>
@@ -939,6 +1016,9 @@
           </div>
         </div>
       </div>
+      <div class="callout info">
+        ✏️ <strong>Edita tus cartas cuando quieras:</strong> usa <code>/mazo editar-carta &lt;técnica&gt;</code> para cambiar su nombre (sin <code>-</code>), descripción, imagen/GIF o stats dentro del presupuesto v2. Si la técnica está equipada, tu mazo se actualiza automáticamente.
+      </div>
     </section>
 
     <!-- MECÁNICAS DE COMBATE -->
@@ -1062,6 +1142,42 @@
       <div class="grid-3" id="buffs-grid"></div>
     </section>
 
+    <!-- CAMPAÑA PVE -->
+    <section id="pve">
+      <div class="sec-head">
+        <div class="sec-kicker">Modo Historia · Progresión</div>
+        <h2>Campaña PvE: 14 Zonas y 140 NPCs</h2>
+        <p>Enfrenta personajes de anime, videojuegos y mitologías en combates tácticos por turnos. Sin límite de intentos ni pérdida de prestigio PvP.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin-bottom:8px">🗺️ Progresión Escalonada (Opción B)</h3>
+          <ul style="font-size:0.9rem;color:var(--muted);padding-left:18px">
+            <li><strong>Ruta Principal (<code>#1 → #5</code>):</strong> empieza en ⚪ <em>Dojo del Vacío</em>. Al vencer al <strong>#5</strong> desbloqueas el <strong>#1</strong> del siguiente elemento.</li>
+            <li><strong>Desafío Élite (<code>#6 → #10</code>):</strong> combates más exigentes con Jefes de mayor HP, PWR y estrategias más exigentes.</li>
+            <li><strong>🌌 Convergencia Multiversal (Nivel 14):</strong> vencer los 13 elementos en Ruta Principal abre <strong>#1–#5</strong>; vencer los <strong>130/130</strong> NPCs elementales abre <strong>#6–#10</strong>.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:8px">💠 Remanentes y Técnicas de NPCs</h3>
+          <ul style="font-size:0.9rem;color:var(--muted);padding-left:18px">
+            <li><strong>Gana <code>💠 Remanentes</code></strong> al vencer con <code>/1vsnpc</code> o <code>/2vs2npc</code> (bono grande en la primera victoria).</li>
+            <li>En el hilo de cada zona verás el <strong>dashboard interactivo</strong> (<span style="color:#00B4FF;font-weight:700">azul eléctrico</span> = vencido, <span style="color:#c93756;font-weight:700">vinotinto</span> = pendiente). También puedes abrir el mismo menú en cualquier momento con <code>/npcs</code>.</li>
+            <li>Pulsa <strong>Adquirir Técnica</strong> en un NPC derrotado, elige una técnica y <strong>sube tu propia imagen/GIF</strong>. La carta entra con presupuesto legal v2 para no romper el PvP.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout info">
+        ⚔️ <strong>Combates tácticos dinámicos:</strong> los enemigos de cada zona aprovechan ventajas elementales, Integridad Defensiva, Sobrecarga, predicción de <em>Esquivar</em> y apoyos post-choque. Además, en combate siempre muestran su propia imagen/GIF de personaje.
+      </div>
+
+      <h3 style="margin:18px 0 6px;font-size:1.1rem">🧭 Explorador de las 14 Zonas (140 NPCs)</h3>
+      <p style="font-size:0.86rem;color:var(--muted)">Toca una zona para ver sus 10 enemigos y stats:</p>
+      <div class="zone-grid" id="zone-grid"></div>
+      <div class="el-detail" id="zone-detail"></div>
+    </section>
+
     <!-- COMANDOS -->
     <section id="comandos">
       <div class="sec-head">
@@ -1074,7 +1190,7 @@
         <button class="tab-btn active" data-cat="todos">Todos</button>
         <button class="tab-btn" data-cat="registro">Registro</button>
         <button class="tab-btn" data-cat="mazo">Técnicas y Mazo</button>
-        <button class="tab-btn" data-cat="pvp">Combate PvP</button>
+        <button class="tab-btn" data-cat="pvp">PvP y PvE</button>
         <button class="tab-btn" data-cat="extras">Info y Extras</button>
       </div>
 
@@ -1090,8 +1206,8 @@
   <nav class="bottom-nav" aria-label="Navegación principal">
     <a href="#inicio" class="active"><span class="ico">🏠</span><span>Inicio</span></a>
     <a href="#cartas"><span class="ico">🎴</span><span>Cartas</span></a>
-    <a href="#combate"><span class="ico">⚔️</span><span>Combate</span></a>
     <a href="#elementos"><span class="ico">🔥</span><span>Elem.</span></a>
+    <a href="#pve"><span class="ico">🗺️</span><span>PvE</span></a>
     <a href="#comandos"><span class="ico">⌨️</span><span>Cmds</span></a>
   </nav>
 
@@ -1157,16 +1273,21 @@
       { cat: "mazo", tipo: "slash", cmd: "/explorar-eliminar", desc: "Elimina técnicas publicadas por ti en el canal (staff puede eliminar cualquiera)." },
       { cat: "mazo", tipo: "slash", cmd: "/mazo modificar", desc: "Equipa exactamente 10 cartas para pelear (mín. 2 Ataques)." },
       { cat: "mazo", tipo: "slash", cmd: "/mazo ver <tecnica>", desc: "Muestra la ficha completa e imagen de una técnica de tu colección." },
+      { cat: "mazo", tipo: "slash", cmd: "/mazo editar-carta <tecnica>", desc: "Edita nombre, descripción, imagen y stats respetando el presupuesto v2." },
       { cat: "mazo", tipo: "slash", cmd: "/mazo eliminar <tecnica>", desc: "Borra una técnica de tu colección (mín. 10 restantes)." },
       { cat: "mazo", tipo: "slash", cmd: "/mazo-regalar usuario|personaje", desc: "Transfiere una técnica no equipada a otro jugador o personaje propio." },
       { cat: "pvp", tipo: "slash", cmd: "/vs 1vs1 <usuario> [music]", desc: "Duelo clásico uno contra uno con música opcional." },
       { cat: "pvp", tipo: "slash", cmd: "/vs 1vs2 <op1> <op2> [music]", desc: "Enfrenta a dos rivales simultáneamente." },
       { cat: "pvp", tipo: "slash", cmd: "/vs 2vs1 <compañero> <op> [music]", desc: "Haz equipo con un aliado contra un rival." },
       { cat: "pvp", tipo: "slash", cmd: "/vs 2vs2 <comp> <op1> <op2> [music]", desc: "Combate por parejas con selección táctica de emparejamientos." },
+      { cat: "pvp", tipo: "slash", cmd: "/1vsnpc <nivel> <npc> [music]", desc: "Duelo PvE progresivo contra uno de los 140 NPCs para ganar 💠 Remanentes." },
+      { cat: "pvp", tipo: "slash", cmd: "/2vs2npc <compañero> <npc1> <npc2>", desc: "Enfrenta junto a un amigo a 2 NPCs desbloqueados por ambos (cuenta para los dos)." },
+      { cat: "pvp", tipo: "slash", cmd: "/npcs [nivel] [npc]", desc: "Despliega el menú interactivo de cualquier zona para ver NPCs, tu progreso y adquirir técnicas con 💠 Remanentes." },
       { cat: "extras", tipo: "slash", cmd: "/info elementos|buffs|comandos", desc: "Consulta rápida dentro de Discord." },
       { cat: "extras", tipo: "prefix", cmd: "!music-pvp Nombre [+audio]", desc: "Sube una pista MP3 para seleccionar en combates PvP." },
       { cat: "extras", tipo: "slash", cmd: "/music-pvp", desc: "Gestiona la lista de música PvP del servidor." },
-      { cat: "extras", tipo: "slash", cmd: "/3enraya", desc: "Minijuego infinito de 3 en raya (regla FIFO de 3 fichas por jugador)." }
+      { cat: "extras", tipo: "slash", cmd: "/3enraya", desc: "Minijuego infinito de 3 en raya (regla FIFO de 3 fichas por jugador)." },
+      { cat: "extras", tipo: "slash", cmd: "/npc-imagen <npc> [archivo|url]", desc: "Admin/Owner — cambia la imagen/GIF de cualquier NPC en MongoDB, caché, npcImages.json y su dashboard." }
     ];
 
     // Tabs de cartas
@@ -1287,6 +1408,82 @@
       elGrid.appendChild(btn);
     });
     renderElemento('Fuego');
+
+    // Explorador interactivo PvE (14 zonas / 140 NPCs exactos de Functions/npcCatalog.js)
+    const ZONAS_PVE_DATA = [
+      { n: 1, em: "⚪", z: "Dojo del Vacío", el: "Neutro", d: "Técnicas puras, artes marciales y disciplina sin artificios.", npcs: [["Dan Hibiki","Street Fighter",14,0.72,"tactico"],["Mr. Satán","Dragon Ball",15,0.77,"tactico"],["Glass Joe","Punch Out",16,0.81,"tactico"],["Yamcha","Dragon Ball",17,0.85,"experto"],["Rock Lee","Naruto",18,0.9,"experto"],["Little Mac","Punch Out",24,1.05,"maestro"],["Ryu","Street Fighter",26,1.13,"maestro"],["Baki Hanma","Baki",28,1.2,"maestro"],["Toji Fushiguro","Jujutsu Kaisen",30,1.27,"maestro"],["Saitama","One Punch Man",32,1.35,"maestro"]] },
+      { n: 2, em: "🧱", z: "Placa Tectónica", el: "Tierra", d: "Guerreros inamovibles de roca, arena y gravedad.", npcs: [["Geodude","Pokémon",16,0.78,"experto"],["Tremor","Mortal Kombat",17,0.82,"experto"],["Golem de Hierro","Minecraft",18,0.86,"experto"],["Taliyah","League of Legends",19,0.91,"experto"],["Toph Beifong","Avatar",20,0.96,"experto"],["Gaara","Naruto",27,1.11,"maestro"],["Malphite","League of Legends",29,1.19,"maestro"],["Groudon","Pokémon",31,1.26,"maestro"],["Zhongli","Genshin Impact",33,1.34,"maestro"],["Atlas","Mitología Griega",35,1.42,"maestro"]] },
+      { n: 3, em: "💧", z: "Fosa Abisal", el: "Agua", d: "Corrientes imparables y soberanos de las profundidades.", npcs: [["Magikarp","Pokémon",18,0.83,"experto"],["Vaporeon","Pokémon",19,0.88,"experto"],["Katara","Avatar",20,0.92,"experto"],["Rain","Mortal Kombat",21,0.96,"experto"],["Kisame Hoshigaki","Naruto",22,1.01,"experto"],["Jinbe","One Piece",29,1.18,"maestro"],["Tomioka Giyu","Demon Slayer",31,1.26,"maestro"],["Kyogre","Pokémon",33,1.33,"maestro"],["Leviatán","Mitología",35,1.41,"maestro"],["Poseidón","Mitología Griega",37,1.48,"maestro"]] },
+      { n: 4, em: "🔥", z: "Caldera Magmática", el: "Fuego", d: "Llamas abrasadoras que consumen vida turno tras turno.", npcs: [["Charmander","Pokémon",20,0.89,"experto"],["Scorpion","Mortal Kombat",21,0.93,"experto"],["Zuko","Avatar",22,0.97,"experto"],["Portgas D. Ace","One Piece",23,1.02,"experto"],["Kyojuro Rengoku","Demon Slayer",24,1.06,"experto"],["Natsu Dragneel","Fairy Tail",32,1.25,"maestro"],["Roy Mustang","Fullmetal Alchemist",34,1.32,"maestro"],["Ifrit","Final Fantasy",36,1.4,"maestro"],["Genryusai Yamamoto","Bleach",38,1.47,"maestro"],["Escanor","Seven Deadly Sins",40,1.55,"maestro"]] },
+      { n: 5, em: "🌪️", z: "Ojo del Huracán", el: "Aire", d: "Velocidad extrema que rompe colisiones parejas.", npcs: [["Pidgeotto","Pokémon",22,0.94,"experto"],["Fujin","Mortal Kombat",23,0.98,"experto"],["Temari","Naruto",24,1.03,"experto"],["Yasuo","League of Legends",25,1.07,"experto"],["Aang","Avatar",26,1.12,"experto"],["Yuno Grinberryall","Black Clover",34,1.31,"maestro"],["Sonic","Sonic",36,1.39,"maestro"],["Venti","Genshin Impact",38,1.46,"maestro"],["Rayquaza","Pokémon",40,1.54,"maestro"],["Quetzalcóatl","Mitología Mexica",42,1.61,"maestro"]] },
+      { n: 6, em: "🌱", z: "Bioma Santuario", el: "Vida", d: "Regeneración constante y poder vital indómito.", npcs: [["Bulbasaur","Pokémon",24,0.99,"maestro"],["Deku Link","The Legend of Zelda",25,1.04,"maestro"],["Groot","Marvel",26,1.08,"maestro"],["Poison Ivy","DC Comics",27,1.13,"maestro"],["Tsunade","Naruto",28,1.18,"maestro"],["Nahida","Genshin Impact",37,1.38,"maestro"],["Hashirama Senju","Naruto",39,1.45,"maestro"],["Xerneas","Pokémon",41,1.52,"maestro"],["Yggdrasil","Mitología Nórdica",43,1.6,"maestro"],["Gaia","Mitología Griega",45,1.68,"maestro"]] },
+      { n: 7, em: "⚡", z: "Ionósfera Magnética", el: "Plasma", d: "Descargas perforantes que quiebran cualquier guardia.", npcs: [["Pikachu","Pokémon",26,1.05,"maestro"],["Denki Kaminari","My Hero Academia",27,1.09,"maestro"],["Blanka","Street Fighter",28,1.14,"maestro"],["Zenitsu Agatsuma","Demon Slayer",29,1.19,"maestro"],["Killua Zoldyck","Hunter x Hunter",30,1.23,"maestro"],["Enel","One Piece",39,1.44,"maestro"],["Raiden","Mortal Kombat",41,1.51,"maestro"],["Raiden Shogun","Genshin Impact",43,1.59,"maestro"],["Thor","Mitología Nórdica",45,1.67,"maestro"],["Zeus","Mitología Griega",47,1.74,"maestro"]] },
+      { n: 8, em: "💀", z: "Valle Muerto", el: "Muerte", d: "Maldiciones que anulan curaciones y reclaman almas.", npcs: [["Esqueleto","Minecraft",28,1.1,"maestro"],["Brook","One Piece",29,1.15,"maestro"],["Sans","Undertale",30,1.2,"maestro"],["Hidan","Naruto",31,1.24,"maestro"],["Muerte","El Gato con Botas",32,1.28,"maestro"],["Barragan Louisenbairn","Bleach",42,1.51,"maestro"],["Ainz Ooal Gown","Overlord",44,1.58,"maestro"],["Anubis","Mitología Egipcia",46,1.66,"maestro"],["Hela","Mitología Nórdica",48,1.73,"maestro"],["Hades","Mitología Griega",50,1.81,"maestro"]] },
+      { n: 9, em: "☀️", z: "Templo de Luz", el: "Luz", d: "Purificación radiante y destellos cegadores.", npcs: [["Pit","Kid Icarus",30,1.16,"maestro"],["Lux","League of Legends",31,1.2,"maestro"],["Sora","Kingdom Hearts",32,1.25,"maestro"],["Palutena","Kid Icarus",33,1.29,"maestro"],["Kizaru","One Piece",34,1.34,"maestro"],["Gabriel","Ultrakill",44,1.57,"maestro"],["Amaterasu","Mitología Japonesa",46,1.65,"maestro"],["Apolo","Mitología Griega",48,1.72,"maestro"],["Ra","Mitología Egipcia",50,1.79,"maestro"],["Arcángel Miguel","Mitología",52,1.87,"maestro"]] },
+      { n: 10, em: "🌑", z: "Templo Oscuro", el: "Oscuridad", d: "Sombras que drenan la energía de sus rivales.", npcs: [["Gengar","Pokémon",32,1.21,"maestro"],["Noob Saibot","Mortal Kombat",33,1.26,"maestro"],["Shadow","Sonic",34,1.3,"maestro"],["Ulquiorra Cifer","Bleach",35,1.35,"maestro"],["Yami Sukehiro","Black Clover",36,1.39,"maestro"],["Barbanegra","One Piece",47,1.64,"maestro"],["Alucard","Castlevania",49,1.71,"maestro"],["Ryomen Sukuna","Jujutsu Kaisen",51,1.78,"maestro"],["Ganondorf","The Legend of Zelda",53,1.86,"maestro"],["Nyx","Mitología Griega",55,1.94,"maestro"]] },
+      { n: 11, em: "⏳", z: "Agujero Negro", el: "EspacioTemporal", d: "Distorsión temporal que frena la regeneración de energía.", npcs: [["Tracer","Overwatch",34,1.27,"maestro"],["Ekko","League of Legends",35,1.31,"maestro"],["Guldo","Dragon Ball",36,1.36,"maestro"],["Dio Brando","JoJo",37,1.41,"maestro"],["Hit","Dragon Ball",38,1.45,"maestro"],["Homura Akemi","Madoka Magica",49,1.7,"maestro"],["Obito Uchiha","Naruto",51,1.78,"maestro"],["Satoru Gojo","Jujutsu Kaisen",53,1.85,"maestro"],["Dialga","Pokémon",55,1.93,"maestro"],["Cronos","Mitología Griega",57,2,"maestro"]] },
+      { n: 12, em: "🌗", z: "Bosque YinYang", el: "YinYang", d: "Maestros del equilibrio entre ataque y defensa.", npcs: [["Zenyatta","Overwatch",36,1.32,"maestro"],["Po","Kung Fu Panda",37,1.37,"maestro"],["Shoto Todoroki","My Hero Academia",38,1.42,"maestro"],["Itachi Uchiha","Naruto",39,1.46,"maestro"],["Yoriichi Tsugikuni","Demon Slayer",40,1.5,"maestro"],["Sephiroth","Final Fantasy VII",52,1.77,"maestro"],["Vergil","Devil May Cry",54,1.84,"maestro"],["Dante","Devil May Cry",56,1.92,"maestro"],["Madara Uchiha","Naruto",58,1.99,"maestro"],["Sun Wukong","Mitología China",60,2.06,"maestro"]] },
+      { n: 13, em: "⚛️", z: "Grieta del Caos", el: "Caos", d: "Anomalías impredecibles que desafían toda lógica.", npcs: [["Jevil","Deltarune",38,1.38,"maestro"],["Deadpool","Marvel",39,1.42,"maestro"],["Mahito","Jujutsu Kaisen",40,1.47,"maestro"],["Flowey Omega","Undertale",41,1.51,"maestro"],["Majin Buu","Dragon Ball",42,1.56,"maestro"],["Loki","Mitología Nórdica",54,1.83,"maestro"],["Bill Cipher","Gravity Falls",56,1.91,"maestro"],["Giratina","Pokémon",58,1.98,"maestro"],["Scarlet Witch","Marvel",60,2.06,"maestro"],["Azathoth","Mitos de Cthulhu",62,2.13,"maestro"]] },
+      { n: 14, em: "🌌", z: "Convergencia Multiversal", el: "Todos", d: "Los seres definitivos que dominan múltiples elementos.", npcs: [["Kratos","God of War",48,1.65,"maestro"],["Ichigo Kurosaki","Bleach",51,1.73,"maestro"],["Naruto Uzumaki","Naruto",54,1.81,"maestro"],["Monkey D. Luffy","One Piece",57,1.89,"maestro"],["Son Goku","Dragon Ball",60,1.97,"maestro"],["Kirby","Kirby",64,2.05,"maestro"],["Arceus","Pokémon",69,2.17,"maestro"],["Asura","Asura's Wrath",74,2.3,"maestro"],["Anti Spiral","Gurren Lagann",79,2.42,"maestro"],["Zeno Sama","Dragon Ball",84,2.55,"maestro"]] }
+    ];
+
+    const zoneGrid = document.getElementById('zone-grid');
+    const zoneDetail = document.getElementById('zone-detail');
+
+    function renderZonaPve(nivel) {
+      const z = ZONAS_PVE_DATA.find(x => x.n === nivel);
+      if (!z) return;
+      document.querySelectorAll('.zone-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.n) === nivel));
+
+      const reqTxt = z.n === 1
+        ? 'Disponible desde el inicio (#1).'
+        : z.n <= 13
+        ? `Desbloquea #1 al vencer al NPC #5 de Nivel ${z.n - 1}.`
+        : 'Vence #5 de los 13 elementos para abrir #1–#5 · Vence 130/130 elementales para abrir #6–#10.';
+
+      const npcHtml = (arr, offset) => arr.map((p, i) => `
+        <div class="npc-row">
+          <div class="npc-row-main">
+            <strong>#${offset + i + 1} ${p[0]}</strong>
+            <span>${p[1]}</span>
+          </div>
+          <div class="npc-row-stats">
+            <b>${p[2]} HP</b> · PWR ${Number(p[3]).toFixed(2)}
+          </div>
+        </div>
+      `).join('');
+
+      zoneDetail.innerHTML = `
+        <div class="el-detail-head">
+          <div class="big-em">${z.em}</div>
+          <div>
+            <h3>Nivel ${z.n} — ${z.z}</h3>
+            <div style="font-size:0.82rem;color:var(--muted)">Elemento: <strong style="color:var(--cyan)">${z.el}</strong> · ${z.d}</div>
+          </div>
+        </div>
+        <div class="el-passive" style="background:rgba(0,180,255,0.09);border-color:rgba(0,180,255,0.3);color:#e0f2fe">🔓 ${reqTxt}</div>
+        <div class="npc-phase-grid">
+          <div class="npc-phase">
+            <h4>⚔️ Ruta Principal (#1 → #5)</h4>
+            ${npcHtml(z.npcs.slice(0, 5), 0)}
+          </div>
+          <div class="npc-phase elite">
+            <h4>👑 Desafío Élite (#6 → #10)</h4>
+            ${npcHtml(z.npcs.slice(5, 10), 5)}
+          </div>
+        </div>
+      `;
+    }
+
+    ZONAS_PVE_DATA.forEach(z => {
+      const btn = document.createElement('button');
+      btn.className = 'zone-btn';
+      btn.dataset.n = z.n;
+      btn.innerHTML = `<span class="em">${z.em}</span><span>${String(z.n).padStart(2, '0')} ${z.z}<small>${z.el}</small></span>`;
+      btn.addEventListener('click', () => renderZonaPve(z.n));
+      zoneGrid.appendChild(btn);
+    });
+    renderZonaPve(1);
 
     // Renderizar buffs
     const buffsGrid = document.getElementById('buffs-grid');
