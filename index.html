@@ -817,14 +817,14 @@
           <div class="step-num">3</div>
           <div>
             <h3>Crea, edita o copia gratis</h3>
-            <p>Usa <code>/tecnica</code> (adjuntando imagen o GIF directo), <code>/mazo editar-carta</code> o <code>/explorar</code> en cada canal.</p>
+            <p>Usa <code>/tecnica-mazo</code> (adjuntando imagen o GIF directo), <code>/mazo editar-carta</code> o <code>/explorar</code> en cada canal.</p>
           </div>
         </div>
         <div class="step-card">
           <div class="step-num">4</div>
           <div>
             <h3>PvP y Progresión PvE</h3>
-            <p>Equipa 10 cartas con <code>/mazo modificar</code> y reta a jugadores (<code>/vs 1vs1</code>) o a los 140 NPCs (<code>/1vsnpc</code>, <code>/2vs2npc</code>).</p>
+            <p>Equipa 10 cartas con <code>/mazo modificar</code> y reta a jugadores (<code>/vs 1vs1</code>) o a los 140 NPCs (<code>/vs npcvs1</code>, <code>/vs 2npcsvs2</code>).</p>
           </div>
         </div>
       </div>
@@ -890,7 +890,7 @@
       </div>
 
       <div class="callout ok">
-        🛠️ <strong>Taller Unificado de Técnicas (100% gratis):</strong> con <code>/tecnica</code> (o <code>!tecnica</code>) creas todo en <strong>una sola pantalla</strong>: cambia tipo o elemento en vivo, usa <strong>plantillas rápidas de 1 clic</strong>, clona otra carta con <code>copiar_de</code>, ajusta stats exactos sin escribir comas y guarda o publica en <code>/explorar</code> con 1 clic (descripción opcional · máx. <strong>25 técnicas</strong> por personaje).
+        🛠️ <strong>Taller Unificado de Técnicas (100% gratis):</strong> con <code>/tecnica-mazo</code> (o <code>!tecnica</code>) creas todo en <strong>una sola pantalla</strong>: cambia tipo o elemento en vivo, usa <strong>plantillas rápidas de 1 clic</strong>, clona otra carta con <code>copiar_de</code>, ajusta stats exactos sin escribir comas y guarda o publica en <code>/explorar</code> con 1 clic (descripción opcional · máx. <strong>25 técnicas</strong> por personaje).
       </div>
     </section>
 
@@ -947,27 +947,27 @@
             Se elige como <strong>apoyo opcional</strong> junto a tu acción principal. Tiene 3 subtipos:
           </p>
           <ul style="font-size:0.9rem;color:var(--muted);padding-left:18px;margin-top:8px">
-            <li><strong>⚡ Transformación / Buff:</strong> reparte puntos en <code>PWR</code> (+0.05 = 5 pts), <code>HP</code> (+0.5 = 4 pts), <code>Daño</code> (+1 = 10 pts) y <code>Prot</code> (+1 = 8 pts). Si pones <code>Mant. 0</code> dura <strong>1 turno</strong> (post-choque); si pones <code>Mant. 1–4</code> es <strong>sostenida</strong> hasta tocar <code>1 ENG</code> (al apagarse, los stats vuelven a base pero el HP curado se conserva).</li>
+            <li><strong>⚡ Transformación / Buff:</strong> elige solo <strong>2 variables</strong>: <strong>Duración (1–9 🎲)</strong> y <strong>Coste (1–10 🔋/🎲)</strong>. Con <code>1🎲</code> es instantánea; con <code>2–9🎲</code> es sostenida (el <code>PWR</code> es <strong>acumulable</strong> cada turno y vuelve a la base al agotarse los turnos o si tu energía baja al piso del coste). Reparte puntos en <code>PWR</code> (+0.05 = 5 pts), <code>HP</code> (+0.5 = 4 pts), <code>Daño</code> (+1 = 10 pts) y <code>Prot</code> (+1 = 8 pts).</li>
             <li><strong>👁️ Reflejos (mismo turno):</strong> <em>Reflejos I</em> (3 ENG → eliges 2 rangos en Esquivar) o <em>Reflejos II</em> (5 ENG → 3 rangos). Si no tienes ENG suficiente, se desperdicia en 1 rango.</li>
             <li><strong>🩸 Recarga por Sacrificio HP:</strong> paga vida para ganar ENG al instante: <code>-2 HP → +2 ENG</code>, <code>-4 HP → +4 ENG</code>, <code>-7 HP → +6 ENG</code> o <code>-11 HP → +8 ENG</code>. Nunca te mata (falla si HP ≤ sacrificio).</li>
           </ul>
           <p style="font-size:0.86rem;color:var(--cyan);margin-top:10px">
-            <strong>Fórmula (Buff):</strong> <code>Presupuesto = (Ini × 10) + (Mant × 18)</code>
+            <strong>Fórmula (Buff):</strong> <code>Presupuesto = round(ENG/🎲 × 16 × Factor🎲)</code> · <em>más turnos = menos pts por turno</em>
           </p>
         </div>
 
         <div id="t-anti" class="tab-panel">
           <h3>🔻 AntiPotenciadora</h3>
           <p style="font-size:0.9rem;color:var(--muted);margin-top:6px">
-            Usa la misma fórmula de presupuesto que los Buffs, pero para <strong>debilitar al rival</strong>:
+            Usa el mismo modelo simplificado de <strong>1–9🎲</strong> y <strong>1–10🔋/🎲</strong>, pero para <strong>debilitar al rival</strong>:
           </p>
           <ul style="font-size:0.9rem;color:var(--muted);padding-left:18px;margin-top:8px">
-            <li>Reduce <code>PWR</code>, <code>HP</code>, <code>Daño</code> o <code>Protección</code> del oponente.</li>
-            <li>Solo con <code>Mant. 0</code> (1 turno) puede drenar <strong>ENG rival</strong> (<code>-1 ENG = 10 pts</code>).</li>
-            <li>Si es <strong>sostenida</strong> (Mant. 1–4), el mantenimiento se te cobra a ti y la maldición termina si tocas <code>1 ENG</code>.</li>
+            <li>Reduce <code>PWR</code> (acumulable si dura 2+🎲), <code>HP</code>, <code>Daño</code> o <code>Protección</code> del oponente.</li>
+            <li>Solo con <code>1🎲</code> puede drenar <strong>ENG rival</strong> (<code>-1 ENG = 10 pts</code>).</li>
+            <li>Si dura <strong>2–9🎲</strong>, el coste <code>🔋/🎲</code> se te cobra a ti y termina al acabar los turnos o si tu energía toca el piso.</li>
           </ul>
           <p style="font-size:0.86rem;color:var(--cyan);margin-top:10px">
-            <strong>Fórmula:</strong> <code>Presupuesto = (Ini × 10) + (Mant × 18)</code>
+            <strong>Fórmula:</strong> <code>Presupuesto = round(ENG/🎲 × 16 × Factor🎲)</code>
           </p>
         </div>
 
@@ -977,9 +977,9 @@
             Despliega un campo que modifica un elemento en <strong>ambos bandos</strong> (arma de doble filo):
           </p>
           <ul style="font-size:0.9rem;color:var(--muted);padding-left:18px;margin-top:8px">
-            <li><strong>Mejoras/penalizaciones:</strong> Potencia, Daño y Protección de <code>-30%</code> a <code>+30%</code>, y Coste ENG elemental de <code>-1</code> a <code>+1</code>.</li>
-            <li><strong>Duración:</strong> <code>Mant. 0</code> = <strong>3 turnos fijos</strong> (coste 1 ENG). <code>Mant. 1–2</code> = <strong>sostenido</strong> hasta que toques 1 ENG (coste inicial 2 ENG).</li>
-            <li>Solo puede haber <strong>1 Dominio activo</strong>; el nuevo reemplaza al anterior.</li>
+            <li><strong>Mejoras/penalizaciones:</strong> Potencia, Daño y Protección de <code>-30%</code> a <code>+30%</code> (<code>1 pt</code> c/u), y Coste ENG elemental de <code>-1</code> a <code>+1</code> (<code>15 pts</code>).</li>
+            <li><strong>Duración y coste:</strong> elige <strong>1–9🎲</strong> y <strong>1–10🔋/🎲</strong>. Presupuesto: <code>round(ENG/🎲 × 30 × Factor🎲)</code>.</li>
+            <li>Los dominios de <strong>distintos elementos se solapan</strong> y coexisten activos. Un nuevo dominio del <strong>mismo elemento</strong> reemplaza al anterior de ese elemento.</li>
           </ul>
         </div>
 
@@ -994,7 +994,7 @@
 
         <!-- Calculadora Interactiva -->
         <div class="calc-box">
-          <h3>🧮 Calculadora rápida de Presupuesto (/tecnica)</h3>
+          <h3>🧮 Calculadora rápida de Presupuesto (/tecnica-mazo)</h3>
           <p style="font-size:0.84rem;color:var(--muted);margin-bottom:4px">
             ⚡ <strong>Taller Unificado en Discord:</strong> al crear o editar una técnica ves la <strong>barra de presupuesto</strong> y los <strong>puntos libres</strong> en vivo, tienes <strong>plantillas de 1 clic</strong>, botón <code>🎯 Llenar</code> en Ataque/Defensa y <strong>modales directos sin comas</strong> que calculan el ENG mínimo automáticamente (deja la descripción vacía si prefieres completarla después).
           </p>
@@ -1002,7 +1002,8 @@
             <select id="calc-type" class="calc-select" aria-label="Tipo de técnica">
               <option value="ataque">⚔️ Ataque (20 + ENG × 20)</option>
               <option value="defensa">🛡️ Defensa (20 + ENG × 22)</option>
-              <option value="apoyo">⏫ Potenciadora / AntiPot. (Ini × 10 + Mant × 18)</option>
+              <option value="apoyo">⏫ Potenciadora / AntiPot. (ENG/🎲 × 16 × Factor🎲)</option>
+              <option value="dominio">🌐 Dominio Elemental (ENG/🎲 × 30 × Factor🎲)</option>
             </select>
           </div>
           <div class="calc-row">
@@ -1010,8 +1011,8 @@
             <input type="range" id="calc-eng" min="1" max="10" value="3" />
           </div>
           <div class="calc-row" id="calc-mant-row" style="display:none">
-            <label for="calc-mant"><span>Mantenimiento / turno</span><span id="calc-mant-val">0 🔋/t (Fija 1t)</span></label>
-            <input type="range" id="calc-mant" min="0" max="4" value="0" />
+            <label for="calc-mant"><span>Duración (1–9 🎲)</span><span id="calc-mant-val">1 🎲 (Instantánea)</span></label>
+            <input type="range" id="calc-mant" min="1" max="9" value="1" />
           </div>
           <div class="calc-out">
             <div>
@@ -1037,12 +1038,12 @@
 
       <div class="stat-row">
         <div class="stat-box"><div class="stat-val">25</div><div class="stat-lbl">HP base</div></div>
-        <div class="stat-box"><div class="stat-val">6 / 10</div><div class="stat-lbl">ENG inicio / máx*</div></div>
+        <div class="stat-box"><div class="stat-val">10 / 10</div><div class="stat-lbl">ENG inicio / máx*</div></div>
         <div class="stat-box"><div class="stat-val">+2</div><div class="stat-lbl">ENG pasivo / ronda</div></div>
         <div class="stat-box"><div class="stat-val">1</div><div class="stat-lbl">Piso mínimo ENG</div></div>
       </div>
       <p style="font-size:0.78rem;color:var(--muted);margin:-6px 0 14px;text-align:center">
-        * Con el buff <strong>6 Ojos</strong> tu ENG máximo sube a <strong>12</strong>.
+        * Los buffs de energía (<strong>6 Ojos</strong>, <strong>Honorable</strong>, <strong>Restricción Celestial</strong>) aumentan tu ENG máximo (ej. <code>10/12</code>).
       </p>
 
       <details class="acc" open>
@@ -1102,7 +1103,7 @@
           <ul>
             <li>Primero ocurre el choque principal y <strong>después</strong> se activa el apoyo, así tu rival siempre lo ve venir para el próximo turno.</li>
             <li><strong>Excepción:</strong> 👁️ <em>Reflejos</em> se aplica en el <strong>mismo turno</strong> si eliges <em>Esquivar</em>.</li>
-            <li>Los apoyos <strong>sostenidos</strong> cobran mantenimiento al fin de ronda; si tocas <code>1 ENG</code>, se apagan y todos los bonos de estado vuelven a base (el <strong>HP curado sí se mantiene</strong>).</li>
+            <li>Los apoyos <strong>sostenidos (2–9🎲)</strong> acumulan <code>PWR</code> cada turno y se apagan al terminar sus turnos o si tu energía baja al piso del coste (el <strong>HP curado sí se mantiene</strong>).</li>
           </ul>
         </div>
       </details>
@@ -1167,7 +1168,7 @@
         <div class="card">
           <h3 style="margin-bottom:8px">💠 Remanentes y Técnicas de NPCs</h3>
           <ul style="font-size:0.9rem;color:var(--muted);padding-left:18px">
-            <li><strong>Gana <code>💠 Remanentes</code></strong> al vencer con <code>/1vsnpc</code> o <code>/2vs2npc</code> (bono grande en la primera victoria).</li>
+            <li><strong>Gana <code>💠 Remanentes</code></strong> al vencer con <code>/vs npcvs1</code> o <code>/vs 2npcsvs2</code> (bono grande en la primera victoria).</li>
             <li>En el hilo de cada zona verás el <strong>dashboard interactivo</strong> (<span style="color:#00B4FF;font-weight:700">azul eléctrico</span> = vencido, <span style="color:#c93756;font-weight:700">vinotinto</span> = pendiente). También puedes abrir el mismo menú en cualquier momento con <code>/npcs</code>.</li>
             <li>Pulsa <strong>Adquirir Técnica</strong> en un NPC derrotado, elige una técnica y <strong>sube tu propia imagen/GIF</strong>. La carta entra con presupuesto legal v2 para no romper el PvP.</li>
           </ul>
@@ -1252,15 +1253,15 @@
     const BUFFS = [
       { em: "🌋", nombre: "Afinidad Elemental", tag: "Elemento", req: "3+ Atk/Def del mismo elemento", eff: "+3% Potencia por cada carta de ese elemento en tu mazo." },
       { em: "🎛️", nombre: "Especialización", tag: "Línea ENG", req: "4–5 Atk/Def del mismo elemento", eff: "-1 ENG de coste en ese elemento (mín. 1)." },
-      { em: "👁‍🗨", nombre: "6 Ojos", tag: "Reemplaza Esp.", req: "6+ Atk/Def del mismo elemento", eff: "-1 ENG en ese elemento (mín. 1) y +2 ENG Máx (de 10 a 12)." },
+      { em: "👁‍🗨", nombre: "6 Ojos", tag: "Reemplaza Esp.", req: "6+ Atk/Def del mismo elemento", eff: "-1 ENG en ese elemento (mín. 1) y +2 ENG Máx." },
       { em: "🤬", nombre: "Agresivo", tag: "Línea Atk", req: "5–6 cartas de Ataque", eff: "+1 Daño en todas tus cartas de Ataque." },
       { em: "🧨", nombre: "Berserker", tag: "Reemplaza Agr.", req: "7+ cartas de Ataque", eff: "+2 Daño en Ataques, pero empiezas con DEF (Integridad Defensiva) al 75%." },
       { em: "☄️", nombre: "Doctrina Egoísta", tag: "Defensa", req: "4+ cartas de Defensa", eff: "+1 Protección y +5% Potencia en Defensas (no altera DEF)." },
       { em: "❄️", nombre: "Avatar Maestro", tag: "Versátil", req: "5+ elementos distintos en Atk/Def", eff: "+1 Daño, +1 Protección y +5% Potencia en Atk/Def." },
       { em: "🥋", nombre: "Artista Marcial", tag: "Neutro", req: "3+ Neutro y 0 Dominios", eff: "+10% Potencia en cartas Neutras y Golpe Simple +1 Daño." },
-      { em: "🌤️", nombre: "Restricción Celestial", tag: "Reemplaza 3↓", req: "0 Pot., 0 Anti. y 0 Dominios", eff: "+0.20 PWR, +3 HP Máx (28 HP) y +1 ENG inicial." },
+      { em: "🌤️", nombre: "Restricción Celestial", tag: "Reemplaza 3↓", req: "0 Pot., 0 Anti. y 0 Dominios", eff: "+0.20 PWR, +3 HP Máx (28 HP) y +1 ENG Máx." },
       { em: "🗿", nombre: "Impoluto", tag: "Puro", req: "0 Potenciadoras", eff: "+3 HP Máx (28 HP)." },
-      { em: "🌟", nombre: "Honorable", tag: "Puro", req: "0 AntiPotenciadoras", eff: "+2 ENG inicial." },
+      { em: "🌟", nombre: "Honorable", tag: "Puro", req: "0 AntiPotenciadoras", eff: "+2 ENG Máx." },
       { em: "✊", nombre: "Con sus manos", tag: "Puro", req: "0 Dominios Elementales", eff: "+0.08 PWR base." },
       { em: "🧠", nombre: "Hechicero", tag: "Apoyo", req: "3+ cartas de Apoyo", eff: "-1 ENG al coste inicial de cartas de Apoyo (mín. 1)." }
     ];
@@ -1277,7 +1278,7 @@
       { cat: "registro", tipo: "prefix", cmd: "!recargar [+imagen]", desc: "Alias clásico para tu pose al usar Recargar Energía." },
       { cat: "registro", tipo: "prefix", cmd: "!esquivar [+imagen]", desc: "Alias clásico para tu pose al usar Esquivar." },
       { cat: "registro", tipo: "prefix", cmd: "!golpe [+imagen]", desc: "Alias clásico para tu pose al usar Golpe Simple." },
-      { cat: "mazo", tipo: "slash", cmd: "/tecnica <nombre> <imagen> [tipo] [elemento] [descripcion] [copiar_de]", desc: "Abre el Taller Unificado gratuito en 1 sola pantalla: plantillas rápidas, cambio de tipo/elemento en vivo, modales directos sin comas, descripción opcional, clonar stats con copiar_de y guardado/publicación en 1 clic." },
+      { cat: "mazo", tipo: "slash", cmd: "/tecnica-mazo <nombre> <imagen> [tipo] [elemento] [descripcion] [copiar_de]", desc: "Abre el Taller Unificado gratuito en 1 sola pantalla: plantillas rápidas, cambio de tipo/elemento en vivo, modales directos sin comas, descripción opcional, clonar stats con copiar_de y guardado/publicación en 1 clic." },
       { cat: "mazo", tipo: "prefix", cmd: "!tecnica Nombre [+imagen]", desc: "Alias clásico para abrir el Taller Unificado de técnicas." },
       { cat: "mazo", tipo: "slash", cmd: "/explorar [creador]", desc: "Explora y copia gratis las técnicas publicadas en el canal (máx. 25 en tu colección)." },
       { cat: "mazo", tipo: "slash", cmd: "/explorar-eliminar", desc: "Elimina técnicas publicadas por ti en el canal (staff puede eliminar cualquiera)." },
@@ -1290,8 +1291,8 @@
       { cat: "pvp", tipo: "slash", cmd: "/vs 1vs2 <op1> <op2> [music]", desc: "Enfrenta a dos rivales simultáneamente." },
       { cat: "pvp", tipo: "slash", cmd: "/vs 2vs1 <compañero> <op> [music]", desc: "Haz equipo con un aliado contra un rival." },
       { cat: "pvp", tipo: "slash", cmd: "/vs 2vs2 <comp> <op1> <op2> [music]", desc: "Combate por parejas con selección táctica de emparejamientos." },
-      { cat: "pvp", tipo: "slash", cmd: "/1vsnpc <nivel> <npc> [music]", desc: "Duelo PvE progresivo contra uno de los 140 NPCs para ganar 💠 Remanentes (con música opcional)." },
-      { cat: "pvp", tipo: "slash", cmd: "/2vs2npc <compañero> <npc1> <npc2> [music]", desc: "Enfrenta junto a un amigo a 2 NPCs desbloqueados por ambos (cuenta para los dos, con música opcional)." },
+      { cat: "pvp", tipo: "slash", cmd: "/vs npcvs1 <npc> [music]", desc: "Duelo PvE progresivo contra uno de los 140 NPCs para ganar 💠 Remanentes (con música opcional)." },
+      { cat: "pvp", tipo: "slash", cmd: "/vs 2npcsvs2 <compañero> <npc1> <npc2> [music]", desc: "Enfrenta junto a un amigo a 2 NPCs desbloqueados por ambos (cuenta para los dos, con música opcional)." },
       { cat: "pvp", tipo: "slash", cmd: "/npcs [nivel] [npc]", desc: "Despliega el menú interactivo de cualquier zona para ver NPCs, tu progreso y adquirir técnicas con 💠 Remanentes." },
       { cat: "extras", tipo: "slash", cmd: "/info elementos|buffs|comandos", desc: "Consulta rápida dentro de Discord." },
       { cat: "extras", tipo: "slash", cmd: "/music-pvp subir <nombre> <audio>", desc: "Sube una pista de audio adjunta (mp3, wav, ogg, m4a...) para combates PvP y PvE. Aparece primero con ⭐ en tus autocompletes." },
@@ -1330,10 +1331,11 @@
       } else {
         calcEng.max = 10;
       }
+      const FACTOR_TURNOS = { 1: 1.0, 2: 0.8, 3: 0.68, 4: 0.58, 5: 0.5, 6: 0.44, 7: 0.39, 8: 0.35, 9: 0.32 };
       const eng = Number(calcEng.value);
-      const mant = Number(calcMant.value);
-      calcEngVal.textContent = `${eng} 🔋`;
-      calcMantVal.textContent = mant === 0 ? '0 🔋/t (Fija 1t)' : `${mant} 🔋/t (Sostenida)`;
+      const turnos = Math.max(1, Math.min(9, Number(calcMant.value) || 1));
+      calcEngVal.textContent = (t === 'apoyo' || t === 'dominio') && turnos > 1 ? `${eng} 🔋/🎲` : `${eng} 🔋`;
+      calcMantVal.textContent = turnos === 1 ? '1 🎲 (Instantánea)' : `${turnos} 🎲 (Sostenida)`;
 
       if (t === 'ataque') {
         calcMantRow.style.display = 'none';
@@ -1351,12 +1353,18 @@
         const pot = Math.min(100, pts - prot * 10);
         calcPts.textContent = `${pts} pts`;
         calcHint.textContent = `Ej: ${pot} Pot + ${prot} Prot (${pot + prot * 10} pts)`;
+      } else if (t === 'dominio') {
+        calcMantRow.style.display = 'block';
+        calcEngLbl.textContent = 'Coste por turno ENG (1–10)';
+        const pts = Math.max(10, Math.round(eng * 30 * FACTOR_TURNOS[turnos]));
+        calcPts.textContent = `${pts} pts`;
+        calcHint.textContent = `1% = 1 pt · Coste elem. ±1 = 15 pts · Factor ×${FACTOR_TURNOS[turnos]}`;
       } else {
         calcMantRow.style.display = 'block';
-        calcEngLbl.textContent = 'Coste inicial ENG (1–10)';
-        const pts = eng * 10 + mant * 18;
+        calcEngLbl.textContent = 'Coste por turno ENG (1–10)';
+        const pts = Math.max(5, Math.round(eng * 16 * FACTOR_TURNOS[turnos]));
         calcPts.textContent = `${pts} pts`;
-        calcHint.textContent = `PWR 0.05 = 5 pts · HP 0.5 = 4 pts · Daño = 10 · Prot = 8`;
+        calcHint.textContent = `PWR 0.05 = 5 · HP 0.5 = 4 · Daño = 10 · Prot = 8 · Factor ×${FACTOR_TURNOS[turnos]}`;
       }
     }
     calcType.addEventListener('change', updateCalc);
