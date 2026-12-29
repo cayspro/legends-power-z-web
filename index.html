@@ -1059,15 +1059,15 @@
       </details>
 
       <details class="acc">
-        <summary>🛡️ Integridad Defensiva + Tanque vs Parry</summary>
+        <summary>🛡️ DEF (Integridad Defensiva) + Tanque vs Parry</summary>
         <div class="acc-body">
-          No hay tope de defensas en el mazo, pero defender seguido desgasta tu <strong>Integridad Defensiva</strong>:
+          No hay tope de defensas en el mazo, pero defender seguido desgasta tu <strong>DEF (Integridad Defensiva)</strong>:
           <p style="margin:8px 0;color:var(--gold);font-weight:800;font-size:0.95rem">100% → 75% → 50% → 25% → 10%</p>
-          Si pasan <strong>3 turnos sin defender</strong>, tu Integridad se restaura al <strong>100%</strong> (verás tu imagen de personaje en el resumen).
+          Si pasan <strong>3 turnos sin defender</strong>, tu <strong>DEF</strong> se restaura al <strong>100%</strong> (verás tu imagen de personaje en el resumen).
           <div class="table-wrap">
             <table>
               <thead>
-                <tr><th>Δ (Def − Atk)</th><th>🛡️ Tanque</th><th>⚔️ Parry</th></tr>
+                <tr><th>Δ (Def − Atk)</th><th>🛡️ Tanque (Tanqueado)</th><th>⚔️ Parry (Contraataque)</th></tr>
               </thead>
               <tbody>
                 <tr><td>≥ +35 (Aplast.)</td><td>100% + <strong>+2 ENG</strong></td><td>100% + devuelve <strong>40%</strong> daño</td></tr>
@@ -1075,7 +1075,7 @@
                 <tr><td>0 a +10 (Pareja)</td><td>70%</td><td>60%</td></tr>
                 <tr><td>−1 a −10 (Pareja)</td><td>40%</td><td>25%</td></tr>
                 <tr><td>−11 a −34</td><td>20%</td><td>10%</td></tr>
-                <tr><td>≤ −35 (Ruptura)</td><td>0% + <strong>-1 Int. extra</strong></td><td>0% + <strong>-1 Int. extra</strong></td></tr>
+                <tr><td>≤ −35 (Ruptura Guardia)</td><td>0% + <strong>-1 DEF extra</strong></td><td>0% + <strong>-1 DEF extra</strong></td></tr>
               </tbody>
             </table>
           </div>
@@ -1084,13 +1084,13 @@
       </details>
 
       <details class="acc">
-        <summary>⚠️ Sobrecarga Proporcional y Agotamiento</summary>
+        <summary>🥵 Fatiga Proporcional</summary>
         <div class="acc-body">
           Nunca te bloqueamos una carta por falta de energía. Si usas un Ataque, Defensa o Apoyo costando más ENG del que tienes:
           <ul>
             <li>Sus stats/beneficios se escalan por <code>ratio = ENG disponible / Coste</code> (mín. 5% en Atk/Def, 10% en Apoyo).</li>
             <li>El elemento <strong>⚪ Neutro</strong> sufre solo la <strong>mitad</strong> de la penalización.</li>
-            <li>Tu ENG baja a <strong>1</strong> y quedas <strong>Agotado</strong> (solo regeneras <code>+1 ENG</code> al final de esa ronda en lugar de +2).</li>
+            <li>Tu ENG baja a <strong>1</strong> y entras en estado <strong>🥵 Fatiga</strong> (solo regeneras <code>+1 ENG</code> al final de esa ronda en lugar de +2).</li>
           </ul>
         </div>
       </details>
@@ -1112,7 +1112,7 @@
         <div class="acc-body">
           Para esquivar debes predecir el rango en el que caerá la <strong>Potencia final</strong> del ataque enemigo:
           <div class="range-chips">
-            <div class="range-chip"><b>1 – 30</b><span>Golpe simple / Sobrecarga</span></div>
+            <div class="range-chip"><b>1 – 30</b><span>Golpe simple / Fatiga</span></div>
             <div class="range-chip"><b>31 – 55</b><span>Ligero</span></div>
             <div class="range-chip"><b>56 – 70</b><span>Medio-bajo</span></div>
             <div class="range-chip"><b>71 – 85</b><span>Medio-alto</span></div>
@@ -1175,7 +1175,7 @@
       </div>
 
       <div class="callout info">
-        ⚔️ <strong>Combates tácticos dinámicos:</strong> los enemigos de cada zona aprovechan ventajas elementales, Integridad Defensiva, Sobrecarga, predicción de <em>Esquivar</em> y apoyos post-choque. Además, en combate siempre muestran su propia imagen/GIF de personaje.
+        ⚔️ <strong>Combates tácticos dinámicos:</strong> los enemigos de cada zona aprovechan ventajas elementales, DEF (Integridad Defensiva), Fatiga (🥵), predicción de <em>Esquivar</em> y apoyos post-choque. Además, en combate siempre muestran su propia imagen/GIF de personaje.
       </div>
 
       <h3 style="margin:18px 0 6px;font-size:1.1rem">🧭 Explorador de las 14 Zonas (140 NPCs)</h3>
@@ -1222,12 +1222,12 @@
     const ELEMENTOS = {
       Fuego: { em: "🔥", pasiva: "Quemadura", desc: "Al imponerse: rival pierde 1 HP al final de 2 turnos." },
       Agua: { em: "💧", pasiva: "Flujo", desc: "Al imponerse: +1 ENG y limpia Quemadura propia." },
-      Tierra: { em: "🧱", pasiva: "Firmeza", desc: "Al defender: no baja Integridad (c/2 turnos). Al atacar: -1 próximo daño recibido." },
+      Tierra: { em: "🧱", pasiva: "Firmeza", desc: "Al defender: no baja DEF (c/2 turnos). Al atacar: -1 próximo daño recibido." },
       Aire: { em: "🌪️", pasiva: "Velocidad", desc: "+5 Potencia en colisiones parejas y vuelve antes en el mazo (pos. 7)." },
-      Plasma: { em: "⚡", pasiva: "Perforación", desc: "Ignora 50% de Protección y baja 1 nivel extra de Integridad rival." },
+      Plasma: { em: "⚡", pasiva: "Perforación", desc: "Ignora 50% de Protección y baja 1 nivel extra de DEF rival." },
       Vida: { em: "🌱", pasiva: "Vigor", desc: "Al imponerse: +1 HP (Ventaja clara) o +2 HP (Aplastamiento)." },
       Muerte: { em: "💀", pasiva: "Herida", desc: "Al imponerse: curaciones del rival reducidas a la mitad por 2 turnos." },
-      Neutro: { em: "⚪", pasiva: "Fundamento", desc: "Neutraliza Caos (×1.0) y sufre solo la mitad de penalización en Sobrecarga." },
+      Neutro: { em: "⚪", pasiva: "Fundamento", desc: "Neutraliza Caos (×1.0) y sufre solo la mitad de penalización por Fatiga." },
       Caos: { em: "⚛️", pasiva: "Anomalía", desc: "Multiplicador aleatorio (×0.90 a ×1.25). Al imponerse: 1 efecto menor aleatorio." },
       Luz: { em: "☀️", pasiva: "Purificación", desc: "Al imponerse: limpia 1 estado negativo y +0.05 PWR el próximo turno." },
       Oscuridad: { em: "🌑", pasiva: "Drenaje", desc: "Al imponerse: roba 1 ENG al rival (piso 1)." },
@@ -1254,8 +1254,8 @@
       { em: "🎛️", nombre: "Especialización", tag: "Línea ENG", req: "4–5 Atk/Def del mismo elemento", eff: "-1 ENG de coste en ese elemento (mín. 1)." },
       { em: "👁‍🗨", nombre: "6 Ojos", tag: "Reemplaza Esp.", req: "6+ Atk/Def del mismo elemento", eff: "-1 ENG en ese elemento (mín. 1) y +2 ENG Máx (de 10 a 12)." },
       { em: "🤬", nombre: "Agresivo", tag: "Línea Atk", req: "5–6 cartas de Ataque", eff: "+1 Daño en todas tus cartas de Ataque." },
-      { em: "🧨", nombre: "Berserker", tag: "Reemplaza Agr.", req: "7+ cartas de Ataque", eff: "+2 Daño en Ataques, pero empiezas con Integridad Defensiva al 75%." },
-      { em: "☄️", nombre: "Doctrina Egoísta", tag: "Defensa", req: "4+ cartas de Defensa", eff: "+1 Protección y +5% Potencia en Defensas (no altera Integridad)." },
+      { em: "🧨", nombre: "Berserker", tag: "Reemplaza Agr.", req: "7+ cartas de Ataque", eff: "+2 Daño en Ataques, pero empiezas con DEF (Integridad Defensiva) al 75%." },
+      { em: "☄️", nombre: "Doctrina Egoísta", tag: "Defensa", req: "4+ cartas de Defensa", eff: "+1 Protección y +5% Potencia en Defensas (no altera DEF)." },
       { em: "❄️", nombre: "Avatar Maestro", tag: "Versátil", req: "5+ elementos distintos en Atk/Def", eff: "+1 Daño, +1 Protección y +5% Potencia en Atk/Def." },
       { em: "🥋", nombre: "Artista Marcial", tag: "Neutro", req: "3+ Neutro y 0 Dominios", eff: "+10% Potencia en cartas Neutras y Golpe Simple +1 Daño." },
       { em: "🌤️", nombre: "Restricción Celestial", tag: "Reemplaza 3↓", req: "0 Pot., 0 Anti. y 0 Dominios", eff: "+0.20 PWR, +3 HP Máx (28 HP) y +1 ENG inicial." },
