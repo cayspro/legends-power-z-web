@@ -824,7 +824,7 @@
           <div class="step-num">4</div>
           <div>
             <h3>PvP y Progresión PvE</h3>
-            <p>Equipa 10 cartas con <code>/mazo modificar</code> y reta a jugadores (<code>/vs 1vs1</code>) o a los 140 NPCs (<code>/vs npcvs1</code>, <code>/vs 2npcsvs2</code>).</p>
+            <p>Arma y guarda varios mazos de 10 cartas con <code>/mazo modificar</code> o cámbiate en 1 clic con <code>/mazo equipar</code>, y reta a jugadores (<code>/vs 1vs1</code>) o a los 140 NPCs (<code>/vs npcvs1</code>, <code>/vs 2npcsvs2</code>).</p>
           </div>
         </div>
       </div>
@@ -890,7 +890,7 @@
       </div>
 
       <div class="callout ok">
-        🛠️ <strong>Taller Unificado de Técnicas (100% gratis):</strong> con <code>/tecnica-mazo</code> (o <code>!tecnica</code>) creas todo en <strong>una sola pantalla</strong>: cambia tipo o elemento en vivo, usa <strong>plantillas rápidas de 1 clic</strong>, clona otra carta con <code>copiar_de</code>, ajusta stats exactos sin escribir comas y guarda o publica en <code>/explorar</code> con 1 clic (descripción opcional · máx. <strong>25 técnicas</strong> por personaje).
+        🛠️ <strong>Taller Unificado de Técnicas (100% gratis):</strong> con <code>/tecnica-mazo</code> (o <code>!tecnica</code>) creas todo en <strong>una sola pantalla</strong>: cambia tipo o elemento en vivo, usa <strong>plantillas rápidas de 1 clic</strong>, clona otra carta con <code>copiar_de</code>, ajusta stats exactos sin escribir comas y guarda o publica en <code>/explorar</code> con 1 clic (descripción opcional · máx. <strong>100 técnicas</strong> y hasta <strong>15 mazos guardados</strong> por personaje).
       </div>
     </section>
 
@@ -1291,14 +1291,16 @@
       { cat: "registro", tipo: "prefix", cmd: "!golpe [+imagen]", desc: "Alias clásico para tu pose al usar Golpe Simple." },
       { cat: "mazo", tipo: "slash", cmd: "/tecnica-mazo <nombre> <imagen> [tipo] [elemento] [descripcion] [copiar_de]", desc: "Abre el Taller Unificado gratuito en 1 sola pantalla: plantillas rápidas, cambio de tipo/elemento en vivo, modales directos sin comas, descripción opcional, clonar stats con copiar_de y guardado/publicación en 1 clic." },
       { cat: "mazo", tipo: "prefix", cmd: "!tecnica Nombre [+imagen]", desc: "Alias clásico para abrir el Taller Unificado de técnicas." },
-      { cat: "mazo", tipo: "slash", cmd: "/explorar tecnicas [creador] [tipo] [elemento]", desc: "Explora y copia gratis las técnicas publicadas en el canal (máx. 25 en tu colección)." },
+      { cat: "mazo", tipo: "slash", cmd: "/explorar tecnicas [creador] [tipo] [elemento] [nombre]", desc: "Explora y copia gratis múltiples técnicas publicadas en el canal sin cerrar el visor (máx. 100 técnicas en tu colección)." },
       { cat: "mazo", tipo: "slash", cmd: "/explorar mazos [mazo] [estilo]", desc: "Explora y equipa gratis un mazo estratégico completo de 10 técnicas (8 arquetipos v2.5 listos para pelear)." },
       { cat: "mazo", tipo: "slash", cmd: "/explorar-eliminar [elemento] [tipo] [usuario] [nombre]", desc: "Elimina técnicas publicadas en el canal con filtros y vista completa de stats (staff puede eliminar cualquiera)." },
-      { cat: "mazo", tipo: "slash", cmd: "/mazo modificar", desc: "Equipa exactamente 10 cartas para pelear (mín. 2 Ataques)." },
+      { cat: "mazo", tipo: "slash", cmd: "/mazo modificar", desc: "Constructor dinámico multipágina para hasta 100 técnicas: filtros de tipo/elemento, buscador, vista previa de buffs v2.5 en vivo y hasta 15 presets guardados." },
+      { cat: "mazo", tipo: "slash", cmd: "/mazo equipar <preset>", desc: "Equipa al instante cualquiera de tus mazos guardados en tu personaje activo mostrando sus buffs v2.5." },
+      { cat: "mazo", tipo: "slash", cmd: "/mazo coleccion [tipo] [elemento] [buscar]", desc: "Álbum paginado de tus hasta 100 técnicas con visor de ficha/imagen y acceso directo a ✏️ Editar en el Taller." },
       { cat: "mazo", tipo: "slash", cmd: "/mazo ver <tecnica>", desc: "Muestra la ficha completa e imagen de una técnica con botón ✏️ Editar directo al Taller Unificado." },
       { cat: "mazo", tipo: "slash", cmd: "/mazo editar-carta <tecnica> [imagen]", desc: "Abre el Taller Unificado para editar tipo, subtipo, elemento, nombre, descripción opcional, imagen (adjunto opcional) y stats exactos v2." },
-      { cat: "mazo", tipo: "slash", cmd: "/mazo eliminar <tecnica>", desc: "Borra una técnica de tu colección (mín. 10 restantes)." },
-      { cat: "mazo", tipo: "slash", cmd: "/mazo-regalar usuario|personaje", desc: "Transfiere una técnica no equipada a otro jugador o personaje propio." },
+      { cat: "mazo", tipo: "slash", cmd: "/mazo eliminar <tecnica>", desc: "Borra una técnica de tu colección (mín. 10 técnicas y 2 Ataques restantes)." },
+      { cat: "mazo", tipo: "slash", cmd: "/mazo-regalar usuario|personaje", desc: "Transfiere una técnica no equipada a otro jugador o personaje propio (hasta 100 técnicas por personaje)." },
       { cat: "pvp", tipo: "slash", cmd: "/vs 1vs1 <usuario> [music]", desc: "Duelo clásico uno contra uno con música opcional (tus pistas subidas aparecen primero con ⭐)." },
       { cat: "pvp", tipo: "slash", cmd: "/vs 1vs2 <op1> <op2> [music]", desc: "Enfrenta a dos rivales simultáneamente." },
       { cat: "pvp", tipo: "slash", cmd: "/vs 2vs1 <compañero> <op> [music]", desc: "Haz equipo con un aliado contra un rival." },
