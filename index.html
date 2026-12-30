@@ -947,27 +947,27 @@
             Se elige como <strong>apoyo opcional</strong> junto a tu acción principal. Tiene 3 subtipos:
           </p>
           <ul style="font-size:0.9rem;color:var(--muted);padding-left:18px;margin-top:8px">
-            <li><strong>⚡ Transformación / Buff:</strong> elige solo <strong>2 variables</strong>: <strong>Duración (1–9 🎲)</strong> y <strong>Coste (1–10 🔋/🎲)</strong>. Con <code>1🎲</code> es instantánea; con <code>2–9🎲</code> es sostenida (el <code>PWR</code> es <strong>acumulable</strong> cada turno y vuelve a la base al agotarse los turnos o si tu energía baja al piso del coste). Reparte puntos en <code>PWR</code> (+0.05 = 5 pts), <code>HP</code> (+0.5 = 4 pts), <code>Daño</code> (+1 = 10 pts) y <code>Prot</code> (+1 = 8 pts).</li>
+            <li><strong>⚡ Transformación / Buff:</strong> <strong>pago único</strong> (<code>1–9 🔋</code>, <strong>sin mantenimiento</strong> y <strong>no se apaga al tocar 1 ENG</strong>). Elige duración (<strong>1–9 🎲</strong>) con stats <strong>fijos</strong> (sin apilar <code>PWR</code> por turno; el <code>HP</code> sí cura cada turno hasta tu techo). Costes: <code>+0.05 PWR = 6 pts</code>, <code>+0.5 HP = 25.5 pts</code> (<code>9🔋 1🎲 → +6.0 HP</code>), <code>+1 Daño = 28 pts</code> (máx. +10) y <code>+1 Prot = 14 pts</code>.</li>
             <li><strong>👁️ Reflejos (mismo turno):</strong> <em>Reflejos I</em> (3 ENG → eliges 2 rangos en Esquivar) o <em>Reflejos II</em> (5 ENG → 3 rangos). Si no tienes ENG suficiente, se desperdicia en 1 rango.</li>
             <li><strong>🩸 Recarga por Sacrificio HP:</strong> paga vida para ganar ENG al instante: <code>-2 HP → +2 ENG</code>, <code>-4 HP → +4 ENG</code>, <code>-7 HP → +6 ENG</code> o <code>-11 HP → +8 ENG</code>. Nunca te mata (falla si HP ≤ sacrificio).</li>
           </ul>
           <p style="font-size:0.86rem;color:var(--cyan);margin-top:10px">
-            <strong>Fórmula (Buff):</strong> <code>Presupuesto = round(ENG/🎲 × 16 × Factor🎲)</code> · <em>más turnos = menos pts por turno</em>
+            <strong>Fórmula (Buff):</strong> <code>Presupuesto = max(15, round(ENG × 34 × Factor🎲))</code> · <em>más turnos = menos pts por turno</em>
           </p>
         </div>
 
         <div id="t-anti" class="tab-panel">
           <h3>🔻 AntiPotenciadora</h3>
           <p style="font-size:0.9rem;color:var(--muted);margin-top:6px">
-            Usa el mismo modelo simplificado de <strong>1–9🎲</strong> y <strong>1–10🔋/🎲</strong>, pero para <strong>debilitar al rival</strong>:
+            <strong>Pago único</strong> (<code>1–9 🔋</code>, <strong>1–9 🎲</strong>, sin mantenimiento), pero para <strong>debilitar al rival</strong>:
           </p>
           <ul style="font-size:0.9rem;color:var(--muted);padding-left:18px;margin-top:8px">
-            <li>Reduce <code>PWR</code> (acumulable si dura 2+🎲), <code>HP</code>, <code>Daño</code> o <code>Protección</code> del oponente.</li>
-            <li>Solo con <code>1🎲</code> puede drenar <strong>ENG rival</strong> (<code>-1 ENG = 10 pts</code>).</li>
-            <li>Si dura <strong>2–9🎲</strong>, el coste <code>🔋/🎲</code> se te cobra a ti y termina al acabar los turnos o si tu energía toca el piso.</li>
+            <li>Reduce <code>PWR</code> (<code>-0.05 = 7 pts</code>), <code>HP</code> (<code>-0.5 = 21 pts</code>), <code>Daño</code> (<code>-1 = 28 pts</code>) o <code>Protección</code> (<code>-1 = 14 pts</code>) del oponente con stats fijos durante toda la duración.</li>
+            <li>Solo con <code>1🎲</code> puede drenar <strong>ENG rival</strong> (<code>-1 ENG = 24 pts</code>).</li>
+            <li>No se apaga al tocar <code>1 ENG</code>; si te falta ENG al lanzarla, sus efectos escalan proporcionalmente manteniendo sus turnos.</li>
           </ul>
           <p style="font-size:0.86rem;color:var(--cyan);margin-top:10px">
-            <strong>Fórmula:</strong> <code>Presupuesto = round(ENG/🎲 × 16 × Factor🎲)</code>
+            <strong>Fórmula:</strong> <code>Presupuesto = max(15, round(ENG × 28 × Factor🎲))</code>
           </p>
         </div>
 
@@ -977,8 +977,8 @@
             Despliega un campo que modifica un elemento en <strong>ambos bandos</strong> (arma de doble filo):
           </p>
           <ul style="font-size:0.9rem;color:var(--muted);padding-left:18px;margin-top:8px">
-            <li><strong>Mejoras/penalizaciones:</strong> Potencia, Daño y Protección de <code>-30%</code> a <code>+30%</code> (<code>1 pt</code> c/u), y Coste ENG elemental de <code>-1</code> a <code>+1</code> (<code>15 pts</code>).</li>
-            <li><strong>Duración y coste:</strong> elige <strong>1–9🎲</strong> y <strong>1–10🔋/🎲</strong>. Presupuesto: <code>round(ENG/🎲 × 30 × Factor🎲)</code>.</li>
+            <li><strong>Mejoras/penalizaciones:</strong> Potencia, Daño y Protección de <code>-50%</code> a <code>+50%</code> (<code>1 pt</code> c/u). Sin modificador de coste ENG.</li>
+            <li><strong>Duración y pago único:</strong> elige <strong>1–9 🎲</strong> y <strong>1–9 🔋</strong> (sin mantenimiento). Presupuesto: <code>max(12, round(ENG × 48 × FactorDom🎲))</code>.</li>
             <li>Los dominios de <strong>distintos elementos se solapan</strong> y coexisten activos. Un nuevo dominio del <strong>mismo elemento</strong> reemplaza al anterior de ese elemento.</li>
           </ul>
         </div>
@@ -986,8 +986,8 @@
         <div id="t-basicas" class="tab-panel">
           <h3>⚡ Acciones Básicas (Siempre disponibles · 0 ENG)</h3>
           <ul style="font-size:0.9rem;color:var(--muted);padding-left:18px;margin-top:8px">
-            <li><strong>👊 Golpe Simple:</strong> <code>15 Potencia</code> · <code>2 Daño</code> (<code>+1</code> con <em>Artista Marcial</em>, y <code>+1 extra</code> si golpea a un rival en <em>Recargar</em> o que falló <em>Esquivar</em>).</li>
-            <li><strong>💨 Esquivar:</strong> <code>0 cooldown</code>. Elige 1 de los 7 rangos de potencia del rival. Si aciertas: <strong>0 daño y +1 ENG</strong>.</li>
+            <li><strong>👊 Golpe Simple:</strong> <code>15 Potencia</code> (<strong><code>30 Potencia</code></strong> con <em>Artista Marcial</em>) · <code>2 Daño</code> (<code>+1</code> con <em>Artista Marcial</em>, y <code>+1 extra</code> si golpea a un rival en <em>Recargar</em> o que falló <em>Esquivar</em>).</li>
+            <li><strong>💨 Esquivar:</strong> <code>0 cooldown</code>. Elige 1 de los 7 rangos de potencia del rival (<strong>2 rangos</strong> si te impusiste con <em>Neutro</em> el turno anterior). Si aciertas: <strong>0 daño y +1 ENG</strong>.</li>
             <li><strong>🔋 Recargar Energía:</strong> recupera <strong>+4 ENG</strong> (hasta tu máximo).</li>
           </ul>
         </div>
@@ -1002,8 +1002,9 @@
             <select id="calc-type" class="calc-select" aria-label="Tipo de técnica">
               <option value="ataque">⚔️ Ataque (20 + ENG × 20)</option>
               <option value="defensa">🛡️ Defensa (20 + ENG × 22)</option>
-              <option value="apoyo">⏫ Potenciadora / AntiPot. (ENG/🎲 × 16 × Factor🎲)</option>
-              <option value="dominio">🌐 Dominio Elemental (ENG/🎲 × 30 × Factor🎲)</option>
+              <option value="potenciadora">⏫ Potenciadora (ENG × 34 × Factor🎲)</option>
+              <option value="anti">🔻 AntiPotenciadora (ENG × 28 × Factor🎲)</option>
+              <option value="dominio">🌐 Dominio Elemental (ENG × 48 × FactorDom🎲)</option>
             </select>
           </div>
           <div class="calc-row">
@@ -1051,7 +1052,7 @@
         <div class="acc-body">
           La diferencia de potencia efectiva es <strong>Δ = |Potencia A − Potencia B|</strong> (tras aplicar PWR y ventaja elemental):
           <ul>
-            <li><strong>Colisión pareja (Δ ≤ 10):</strong> ambos conectan <strong>75%</strong> de su daño (mín. 1). <em>Pasiva Aire: +5 Pot para desempatar.</em></li>
+            <li><strong>Colisión pareja (Δ ≤ 10):</strong> ambos conectan <strong>75%</strong> de su daño (mín. 1). <em>Pasiva Aire: +10 Pot para desempatar.</em></li>
             <li><strong>Ventaja clara (11 ≤ Δ &lt; 35):</strong> ganador <strong>100%</strong>, perdedor <strong>50%</strong> (mín. 1).</li>
             <li><strong>Aplastamiento (Δ ≥ 35):</strong> ganador <strong>100%</strong>, perdedor <strong>0%</strong> (anulado).</li>
           </ul>
@@ -1085,25 +1086,35 @@
       </details>
 
       <details class="acc">
-        <summary>🥵 Fatiga Proporcional</summary>
+        <summary>⏳ Desgaste Físico (5º Turno) y Tensión</summary>
         <div class="acc-body">
-          Nunca te bloqueamos una carta por falta de energía. Si usas un Ataque, Defensa o Apoyo costando más ENG del que tienes:
+          Dos mecánicas naturales impiden combates infinitos sin un límite artificial de rondas:
           <ul>
-            <li>Sus stats/beneficios se escalan por <code>ratio = ENG disponible / Coste</code> (mín. 5% en Atk/Def, 10% en Apoyo).</li>
-            <li>El elemento <strong>⚪ Neutro</strong> sufre solo la <strong>mitad</strong> de la penalización.</li>
-            <li>Tu ENG baja a <strong>1</strong> y entras en estado <strong>🥵 Fatiga</strong> (solo regeneras <code>+1 ENG</code> al final de esa ronda en lugar de +2).</li>
+            <li><strong>Desgaste Físico (desde el 5º turno):</strong> el techo <code>HP Máx</code> de todos los combatientes baja <strong>-2 por turno</strong> (mínimo <code>2 HP Máx</code>). <strong>Nunca reduce tu HP actual</strong> (ej. puedes tener <code>18/10 HP</code>), simplemente las curaciones dejan de subir mientras estés por encima de tu techo.</li>
+            <li><strong>Tensión (<code>+1💔</code>):</strong> cuando <strong>ambos</strong> combatientes realizan acciones pasivas (ninguno ataca), ambos acumulan <code>+1💔</code> de daño adicional en todas sus cartas. Solo se reinicia a <code>0</code> cuando alguien inflige al menos <strong>1 de daño</strong>.</li>
           </ul>
         </div>
       </details>
 
       <details class="acc">
-        <summary>✨ Activación Post-Choque de Apoyos</summary>
+        <summary>🥵 Fatiga Proporcional</summary>
+        <div class="acc-body">
+          Nunca te bloqueamos una carta por falta de energía. Si usas un Ataque, Defensa o Apoyo costando más ENG del que tienes:
+          <ul>
+            <li>Sus stats/beneficios se escalan al 100% de forma proporcional: <code>ratio = ENG disponible / Coste</code> (mín. 5% en todos los elementos).</li>
+            <li>Tu ENG baja a <strong>1</strong> y entras en estado <strong>🥵 Fatiga</strong>, pero tu regeneración pasiva al final de ronda sigue siendo <strong>siempre +2 ENG</strong>.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>✨ Pago Único y Activación Post-Choque de Apoyos</summary>
         <div class="acc-body">
           Puedes elegir <strong>1 carta de Apoyo</strong> junto con tu acción principal cada turno.
           <ul>
-            <li>Primero ocurre el choque principal y <strong>después</strong> se activa el apoyo, así tu rival siempre lo ve venir para el próximo turno.</li>
+            <li>Primero ocurre el choque principal y <strong>después</strong> se activa el apoyo (si recibes daño letal en el choque, mueres antes de curarte).</li>
             <li><strong>Excepción:</strong> 👁️ <em>Reflejos</em> se aplica en el <strong>mismo turno</strong> si eliges <em>Esquivar</em>.</li>
-            <li>Los apoyos <strong>sostenidos (2–9🎲)</strong> acumulan <code>PWR</code> cada turno y se apagan al terminar sus turnos o si tu energía baja al piso del coste (el <strong>HP curado sí se mantiene</strong>).</li>
+            <li>Todos los apoyos usan <strong>pago único</strong> (sin mantenimiento por turno y <strong>sin apagarse al tocar 1 ENG</strong>). Los apoyos de <strong>2–9🎲</strong> mantienen sus stats fijos durante su duración (el <code>HP</code> sí cura cada turno hasta tu techo).</li>
           </ul>
         </div>
       </details>
@@ -1224,15 +1235,15 @@
       Fuego: { em: "🔥", pasiva: "Quemadura", desc: "Al imponerse: rival pierde 1 HP al final de 2 turnos." },
       Agua: { em: "💧", pasiva: "Flujo", desc: "Al imponerse: +1 ENG y limpia Quemadura propia." },
       Tierra: { em: "🧱", pasiva: "Firmeza", desc: "Al defender: no baja DEF (c/2 turnos). Al atacar: -1 próximo daño recibido." },
-      Aire: { em: "🌪️", pasiva: "Velocidad", desc: "+5 Potencia en colisiones parejas y vuelve antes en el mazo (pos. 7)." },
+      Aire: { em: "🌪️", pasiva: "Velocidad", desc: "+10 Potencia en colisiones parejas y vuelve antes en el mazo (pos. 7)." },
       Plasma: { em: "⚡", pasiva: "Perforación", desc: "Ignora 50% de Protección y baja 1 nivel extra de DEF rival." },
-      Vida: { em: "🌱", pasiva: "Vigor", desc: "Al imponerse: +1 HP (Ventaja clara) o +2 HP (Aplastamiento)." },
-      Muerte: { em: "💀", pasiva: "Herida", desc: "Al imponerse: curaciones del rival reducidas a la mitad por 2 turnos." },
-      Neutro: { em: "⚪", pasiva: "Fundamento", desc: "Neutraliza Caos (×1.0) y sufre solo la mitad de penalización por Fatiga." },
-      Caos: { em: "⚛️", pasiva: "Anomalía", desc: "Multiplicador aleatorio (×0.90 a ×1.25). Al imponerse: 1 efecto menor aleatorio." },
-      Luz: { em: "☀️", pasiva: "Purificación", desc: "Al imponerse: limpia 1 estado negativo y +0.05 PWR el próximo turno." },
+      Vida: { em: "🌱", pasiva: "Vigor", desc: "Al imponerse: recupera +1 HP Máx (hasta inicial) y cura +1 HP (Ventaja clara) o +2 HP (Aplastamiento)." },
+      Muerte: { em: "💀", pasiva: "Herida", desc: "Al imponerse: -1 HP, -1 HP Máx (mín. 2) y curaciones del rival al 50% por 2 turnos." },
+      Neutro: { em: "⚪", pasiva: "Fundamento", desc: "50% anula / 50% ventaja (×1.20) vs Caos. Al imponerse: próx. turno 2 rangos en Esquivar o +5 Potencia." },
+      Caos: { em: "⚛️", pasiva: "Anomalía", desc: "Multiplicador aleatorio (×0.85 a ×1.18). Al imponerse: 1 efecto menor aleatorio." },
+      Luz: { em: "☀️", pasiva: "Purificación", desc: "Al imponerse: limpia 1 estado negativo, +0.15 PWR próx. turno y +20% Potencia a 🌱🔥🌗💧." },
       Oscuridad: { em: "🌑", pasiva: "Drenaje", desc: "Al imponerse: roba 1 ENG al rival (piso 1)." },
-      EspacioTemporal: { em: "⏳", pasiva: "Distorsión", desc: "Al imponerse: rival no regenera +2 ENG pasivo el próximo turno." },
+      EspacioTemporal: { em: "⏳", pasiva: "Distorsión", desc: "Gran cobertura elemental (8 ventajas), pero pierde -1 ENG (piso 1) si no logra imponerse." },
       YinYang: { em: "🌗", pasiva: "Equilibrio", desc: "Con menos HP: +10% Potencia y +1 Daño. Con ≥ HP: -1 daño recibido." }
     };
 
@@ -1241,12 +1252,12 @@
       Agua: { YinYang: 1.3, Fuego: 1.3, Tierra: 1.2 },
       Tierra: { YinYang: 1.3, Aire: 1.3, Luz: 1.3, Fuego: 1.2, Plasma: 1.1 },
       Aire: { YinYang: 1.3, Plasma: 1.2, Muerte: 1.2 },
-      Plasma: { YinYang: 1.3, Agua: 1.3, Vida: 1.3, Muerte: 1.2 },
+      Plasma: { YinYang: 1.3, Agua: 1.3, Vida: 1.3, Muerte: 1.2, Oscuridad: 1.2 },
       Vida: { Agua: 1.2, Tierra: 1.2, Luz: 1.2, YinYang: 1.1 },
       Muerte: { Vida: 1.3, Luz: 1.2, Tierra: 1.2, YinYang: 1.1 },
       Luz: { Oscuridad: 1.3, EspacioTemporal: 1.3, Agua: 1.1 },
       Oscuridad: { EspacioTemporal: 1.3, Vida: 1.2, Fuego: 1.1, Plasma: 1.1 },
-      EspacioTemporal: { Neutro: 1.3, Tierra: 1.3, Fuego: 1.2, Agua: 1.2, Plasma: 1.2, Vida: 1.2, Aire: 1.1, Muerte: 1.1 },
+      EspacioTemporal: { Neutro: 1.15, Tierra: 1.3, Fuego: 1.2, Agua: 1.2, Plasma: 1.2, Vida: 1.2, Aire: 1.1, Muerte: 1.1 },
       YinYang: { EspacioTemporal: 1.3, Luz: 1.3, Oscuridad: 1.3, Neutro: 1.1, Caos: 1.1 }
     };
 
@@ -1258,12 +1269,12 @@
       { em: "🧨", nombre: "Berserker", tag: "Reemplaza Agr.", req: "7+ cartas de Ataque", eff: "+2 Daño en Ataques, pero empiezas con DEF (Integridad Defensiva) al 75%." },
       { em: "☄️", nombre: "Doctrina Egoísta", tag: "Defensa", req: "4+ cartas de Defensa", eff: "+1 Protección y +5% Potencia en Defensas (no altera DEF)." },
       { em: "❄️", nombre: "Avatar Maestro", tag: "Versátil", req: "5+ elementos distintos en Atk/Def", eff: "+1 Daño, +1 Protección y +5% Potencia en Atk/Def." },
-      { em: "🥋", nombre: "Artista Marcial", tag: "Neutro", req: "3+ Neutro y 0 Dominios", eff: "+10% Potencia en cartas Neutras y Golpe Simple +1 Daño." },
+      { em: "🥋", nombre: "Artista Marcial", tag: "Neutro", req: "3+ Neutro y 0 Dominios", eff: "Golpe Simple con doble potencia (30🌀) y +1 Daño, y +1 ENG al ganar con Parry." },
       { em: "🌤️", nombre: "Restricción Celestial", tag: "Reemplaza 3↓", req: "0 Pot., 0 Anti. y 0 Dominios", eff: "+0.20 PWR, +3 HP Máx (28 HP) y +1 ENG Máx." },
       { em: "🗿", nombre: "Impoluto", tag: "Puro", req: "0 Potenciadoras", eff: "+3 HP Máx (28 HP)." },
       { em: "🌟", nombre: "Honorable", tag: "Puro", req: "0 AntiPotenciadoras", eff: "+2 ENG Máx." },
       { em: "✊", nombre: "Con sus manos", tag: "Puro", req: "0 Dominios Elementales", eff: "+0.08 PWR base." },
-      { em: "🧠", nombre: "Hechicero", tag: "Apoyo", req: "3+ cartas de Apoyo", eff: "-1 ENG al coste inicial de cartas de Apoyo (mín. 1)." }
+      { em: "🧠", nombre: "Hechicero", tag: "Apoyo", req: "3+ cartas de Apoyo", eff: "-1 ENG al coste de activación de cartas de Apoyo (mín. 1)." }
     ];
 
     const COMANDOS = [
@@ -1328,14 +1339,18 @@
       if (t === 'defensa') {
         calcEng.max = 8;
         if (Number(calcEng.value) > 8) calcEng.value = 8;
-      } else {
+      } else if (t === 'ataque') {
         calcEng.max = 10;
+      } else {
+        calcEng.max = 9;
+        if (Number(calcEng.value) > 9) calcEng.value = 9;
       }
-      const FACTOR_TURNOS = { 1: 1.0, 2: 0.8, 3: 0.68, 4: 0.58, 5: 0.5, 6: 0.44, 7: 0.39, 8: 0.35, 9: 0.32 };
+      const FACTOR_TURNOS = { 1: 1.0, 2: 0.78, 3: 0.66, 4: 0.56, 5: 0.46, 6: 0.39, 7: 0.33, 8: 0.28, 9: 0.24 };
+      const FACTOR_DOM = { 1: 1.0, 2: 0.75, 3: 0.55, 4: 0.34, 5: 0.24, 6: 0.18, 7: 0.14, 8: 0.11, 9: 0.09 };
       const eng = Number(calcEng.value);
       const turnos = Math.max(1, Math.min(9, Number(calcMant.value) || 1));
-      calcEngVal.textContent = (t === 'apoyo' || t === 'dominio') && turnos > 1 ? `${eng} 🔋/🎲` : `${eng} 🔋`;
-      calcMantVal.textContent = turnos === 1 ? '1 🎲 (Instantánea)' : `${turnos} 🎲 (Sostenida)`;
+      calcEngVal.textContent = `${eng} 🔋`;
+      calcMantVal.textContent = turnos === 1 ? '1 🎲 (Instantánea)' : `${turnos} 🎲 (Pago único)`;
 
       if (t === 'ataque') {
         calcMantRow.style.display = 'none';
@@ -1355,16 +1370,22 @@
         calcHint.textContent = `Ej: ${pot} Pot + ${prot} Prot (${pot + prot * 10} pts)`;
       } else if (t === 'dominio') {
         calcMantRow.style.display = 'block';
-        calcEngLbl.textContent = 'Coste por turno ENG (1–10)';
-        const pts = Math.max(10, Math.round(eng * 30 * FACTOR_TURNOS[turnos]));
+        calcEngLbl.textContent = 'Coste único ENG (1–9)';
+        const pts = Math.max(12, Math.round(eng * 48 * FACTOR_DOM[turnos]));
         calcPts.textContent = `${pts} pts`;
-        calcHint.textContent = `1% = 1 pt · Coste elem. ±1 = 15 pts · Factor ×${FACTOR_TURNOS[turnos]}`;
+        calcHint.textContent = `1% = 1 pt · Rango ±50% · FactorDom ×${FACTOR_DOM[turnos]}`;
+      } else if (t === 'anti') {
+        calcMantRow.style.display = 'block';
+        calcEngLbl.textContent = 'Coste único ENG (1–9)';
+        const pts = Math.max(15, Math.round(eng * 28 * FACTOR_TURNOS[turnos]));
+        calcPts.textContent = `${pts} pts`;
+        calcHint.textContent = `PWR -0.05 = 7 · HP -0.5 = 21 · Daño = 28 · Prot = 14 · ENG = 24 (1🎲) · Factor ×${FACTOR_TURNOS[turnos]}`;
       } else {
         calcMantRow.style.display = 'block';
-        calcEngLbl.textContent = 'Coste por turno ENG (1–10)';
-        const pts = Math.max(5, Math.round(eng * 16 * FACTOR_TURNOS[turnos]));
+        calcEngLbl.textContent = 'Coste único ENG (1–9)';
+        const pts = Math.max(15, Math.round(eng * 34 * FACTOR_TURNOS[turnos]));
         calcPts.textContent = `${pts} pts`;
-        calcHint.textContent = `PWR 0.05 = 5 · HP 0.5 = 4 · Daño = 10 · Prot = 8 · Factor ×${FACTOR_TURNOS[turnos]}`;
+        calcHint.textContent = `PWR +0.05 = 6 · HP +0.5 = 25.5 · Daño = 28 · Prot = 14 · Factor ×${FACTOR_TURNOS[turnos]}`;
       }
     }
     calcType.addEventListener('change', updateCalc);
@@ -1389,9 +1410,9 @@
 
       let fuertesHtml = '';
       if (nombre === 'Neutro') {
-        fuertesHtml = '<span class="badge neu">Neutraliza ⚛️ Caos (×1.0)</span>';
+        fuertesHtml = '<span class="badge neu">50% anula / 50% ×1.20 vs ⚛️ Caos</span>';
       } else if (nombre === 'Caos') {
-        fuertesHtml = '<span class="badge neu">🎲 ×0.90–×1.25 vs todos (menos ⚪ y 🌗)</span>';
+        fuertesHtml = '<span class="badge neu">🎲 ×0.85–×1.18 vs todos (menos ⚪ y 🌗)</span>';
       } else if (fuertes.length === 0) {
         fuertesHtml = '<span class="badge">Sin ventajas directas</span>';
       } else {
@@ -1440,7 +1461,7 @@
       { n: 8, em: "💀", z: "Valle Muerto", el: "Muerte", d: "Maldiciones que anulan curaciones y reclaman almas.", npcs: [["Esqueleto","Minecraft",28,1.1,"maestro"],["Brook","One Piece",29,1.15,"maestro"],["Sans","Undertale",30,1.2,"maestro"],["Hidan","Naruto",31,1.24,"maestro"],["Muerte","El Gato con Botas",32,1.28,"maestro"],["Barragan Louisenbairn","Bleach",42,1.51,"maestro"],["Ainz Ooal Gown","Overlord",44,1.58,"maestro"],["Anubis","Mitología Egipcia",46,1.66,"maestro"],["Hela","Mitología Nórdica",48,1.73,"maestro"],["Hades","Mitología Griega",50,1.81,"maestro"]] },
       { n: 9, em: "☀️", z: "Templo de Luz", el: "Luz", d: "Purificación radiante y destellos cegadores.", npcs: [["Pit","Kid Icarus",30,1.16,"maestro"],["Lux","League of Legends",31,1.2,"maestro"],["Sora","Kingdom Hearts",32,1.25,"maestro"],["Palutena","Kid Icarus",33,1.29,"maestro"],["Kizaru","One Piece",34,1.34,"maestro"],["Gabriel","Ultrakill",44,1.57,"maestro"],["Amaterasu","Mitología Japonesa",46,1.65,"maestro"],["Apolo","Mitología Griega",48,1.72,"maestro"],["Ra","Mitología Egipcia",50,1.79,"maestro"],["Arcángel Miguel","Mitología",52,1.87,"maestro"]] },
       { n: 10, em: "🌑", z: "Templo Oscuro", el: "Oscuridad", d: "Sombras que drenan la energía de sus rivales.", npcs: [["Gengar","Pokémon",32,1.21,"maestro"],["Noob Saibot","Mortal Kombat",33,1.26,"maestro"],["Shadow","Sonic",34,1.3,"maestro"],["Ulquiorra Cifer","Bleach",35,1.35,"maestro"],["Yami Sukehiro","Black Clover",36,1.39,"maestro"],["Barbanegra","One Piece",47,1.64,"maestro"],["Alucard","Castlevania",49,1.71,"maestro"],["Ryomen Sukuna","Jujutsu Kaisen",51,1.78,"maestro"],["Ganondorf","The Legend of Zelda",53,1.86,"maestro"],["Nyx","Mitología Griega",55,1.94,"maestro"]] },
-      { n: 11, em: "⏳", z: "Agujero Negro", el: "EspacioTemporal", d: "Distorsión temporal que frena la regeneración de energía.", npcs: [["Tracer","Overwatch",34,1.27,"maestro"],["Ekko","League of Legends",35,1.31,"maestro"],["Guldo","Dragon Ball",36,1.36,"maestro"],["Dio Brando","JoJo",37,1.41,"maestro"],["Hit","Dragon Ball",38,1.45,"maestro"],["Homura Akemi","Madoka Magica",49,1.7,"maestro"],["Obito Uchiha","Naruto",51,1.78,"maestro"],["Satoru Gojo","Jujutsu Kaisen",53,1.85,"maestro"],["Dialga","Pokémon",55,1.93,"maestro"],["Cronos","Mitología Griega",57,2,"maestro"]] },
+      { n: 11, em: "⏳", z: "Agujero Negro", el: "EspacioTemporal", d: "Gran cobertura elemental (8 ventajas), pero pierde -1 ENG si no logra imponerse.", npcs: [["Tracer","Overwatch",34,1.27,"maestro"],["Ekko","League of Legends",35,1.31,"maestro"],["Guldo","Dragon Ball",36,1.36,"maestro"],["Dio Brando","JoJo",37,1.41,"maestro"],["Hit","Dragon Ball",38,1.45,"maestro"],["Homura Akemi","Madoka Magica",49,1.7,"maestro"],["Obito Uchiha","Naruto",51,1.78,"maestro"],["Satoru Gojo","Jujutsu Kaisen",53,1.85,"maestro"],["Dialga","Pokémon",55,1.93,"maestro"],["Cronos","Mitología Griega",57,2,"maestro"]] },
       { n: 12, em: "🌗", z: "Bosque YinYang", el: "YinYang", d: "Maestros del equilibrio entre ataque y defensa.", npcs: [["Zenyatta","Overwatch",36,1.32,"maestro"],["Po","Kung Fu Panda",37,1.37,"maestro"],["Shoto Todoroki","My Hero Academia",38,1.42,"maestro"],["Itachi Uchiha","Naruto",39,1.46,"maestro"],["Yoriichi Tsugikuni","Demon Slayer",40,1.5,"maestro"],["Sephiroth","Final Fantasy VII",52,1.77,"maestro"],["Vergil","Devil May Cry",54,1.84,"maestro"],["Dante","Devil May Cry",56,1.92,"maestro"],["Madara Uchiha","Naruto",58,1.99,"maestro"],["Sun Wukong","Mitología China",60,2.06,"maestro"]] },
       { n: 13, em: "⚛️", z: "Grieta del Caos", el: "Caos", d: "Anomalías impredecibles que desafían toda lógica.", npcs: [["Jevil","Deltarune",38,1.38,"maestro"],["Deadpool","Marvel",39,1.42,"maestro"],["Mahito","Jujutsu Kaisen",40,1.47,"maestro"],["Flowey Omega","Undertale",41,1.51,"maestro"],["Majin Buu","Dragon Ball",42,1.56,"maestro"],["Loki","Mitología Nórdica",54,1.83,"maestro"],["Bill Cipher","Gravity Falls",56,1.91,"maestro"],["Giratina","Pokémon",58,1.98,"maestro"],["Scarlet Witch","Marvel",60,2.06,"maestro"],["Azathoth","Mitos de Cthulhu",62,2.13,"maestro"]] },
       { n: 14, em: "🌌", z: "Convergencia Multiversal", el: "Todos", d: "Los seres definitivos que dominan múltiples elementos.", npcs: [["Kratos","God of War",48,1.65,"maestro"],["Ichigo Kurosaki","Bleach",51,1.73,"maestro"],["Naruto Uzumaki","Naruto",54,1.81,"maestro"],["Monkey D. Luffy","One Piece",57,1.89,"maestro"],["Son Goku","Dragon Ball",60,1.97,"maestro"],["Kirby","Kirby",64,2.05,"maestro"],["Arceus","Pokémon",69,2.17,"maestro"],["Asura","Asura's Wrath",74,2.3,"maestro"],["Anti Spiral","Gurren Lagann",79,2.42,"maestro"],["Zeno Sama","Dragon Ball",84,2.55,"maestro"]] }
